@@ -55,7 +55,7 @@
 
   #impresion { display:none; }
   #impresion img { width:60mm; height:30mm; display:block; }
-  .hoja-carta { display:grid; grid-template-columns:repeat(3,60mm); grid-auto-rows:30mm; column-gap:6mm; row-gap:1mm; padding:16mm 0 0 11.95mm; }
+  .hoja-carta { display:grid; grid-template-columns:repeat(3,60mm); grid-auto-rows:30mm; column-gap:0; row-gap:0; padding:19.7mm 0 0 17.95mm; }
   @media print {
     body { background:#fff; padding:0; }
     header, main, .pie, .aviso { display:none !important; }
@@ -92,7 +92,7 @@
     <div id="lista"></div>
   </div>
 
-  <div class="version">Etiquetas CCN y CDN · Versión 6</div>
+  <div class="version">Etiquetas CCN y CDN · Versión 7</div>
 </main>
 
 <div class="pie">
@@ -363,7 +363,7 @@ function etiquetasParaSacar() {
   lista.slice().reverse().forEach(it => { for (let k = 0; k < it.copias; k++) todas.push(it); });
   return todas;
 }
-const CARTA = { x0: 11.95, y0: 16, pasoX: 66, pasoY: 31, cols: 3, filas: 8 };
+const CARTA = { x0: 17.95, y0: 19.7, pasoX: 60, pasoY: 30, cols: 3, filas: 8 };   // etiquetas pegadas, sin espacio
 
 /* ---------- PDF ---------- */
 function hacerPdf() {
