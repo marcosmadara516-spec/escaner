@@ -38,6 +38,7 @@
   .item canvas { width:150px; height:75px; flex:none; }
   .item .controles { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
   .precio { width:130px; }
+  .inMarca { margin-top:6px; padding:7px 10px; font-size:14px; }
   .precio input { font-weight:700; }
   .copias { display:flex; align-items:center; border:1px solid var(--borde); border-radius:10px; overflow:hidden; }
   .copias button { background:#fff; color:var(--texto); border-radius:0; padding:8px 12px; font-size:18px; }
@@ -91,7 +92,7 @@
     <div id="lista"></div>
   </div>
 
-  <div class="version">Etiquetas CCN y CDN · Versión 5</div>
+  <div class="version">Etiquetas CCN y CDN · Versión 6</div>
 </main>
 
 <div class="pie">
@@ -152,7 +153,10 @@ function nombreDe(it) {
   const k = catalogo[it.c];
   return k ? (k.np ? titulo(k.np) : titulo(k.pres || k.p || '')) : '';   // primero el nombre de la lista de precios
 }
-function marcaDe(it) { const k = catalogo[it.c]; if (!k) return ''; return k.marca ? titulo(k.marca) : (k.p ? titulo(k.p) : ''); }
+function marcaDe(it) {
+  if (it.marca != null) return titulo(it.marca);   // escrita a mano en la lista (vacía = sin marca)
+  const k = catalogo[it.c]; if (!k) return ''; return k.marca ? titulo(k.marca) : (k.p ? titulo(k.p) : '');
+}
 function precioDe(it) { return it.precio != null && it.precio !== '' ? it.precio : (catalogo[it.c] ? catalogo[it.c].precio : null); }
 
 async function api(datos) {
@@ -303,6 +307,7 @@ function pintar() {
           ${conocido ? `<div class="nom">${esc(nombreDe(it))}</div>`
                      : `<input class="inNombre" placeholder="Nombre del producto" value="${esc(it.nombre || (k ? k.pres : '') || '')}">`}
           <div class="cod">${esc(it.c)}${k && k.cat ? ' · ' + esc(k.cat) : ''}</div>
+          <input class="inMarca" placeholder="Marca (2.ª línea de la etiqueta)" value="${esc(marcaDe(it))}" maxlength="40">
         </div>
         <span class="vista"></span>
       </div>
@@ -318,6 +323,8 @@ function pintar() {
     fila.querySelector('.quitar').onclick = () => { lista.splice(i, 1); guardarLocal(CLAVE_LISTA, lista); pintar(); };
     const inN = fila.querySelector('.inNombre');
     if (inN) inN.onchange = () => { it.nombre = inN.value.trim().toUpperCase(); guardarLocal(CLAVE_LISTA, lista); guardarPrecio(it, fila); };
+    const inM = fila.querySelector('.inMarca');
+    inM.onchange = () => { it.marca = inM.value.replace(/\s+/g, ' ').trim(); guardarLocal(CLAVE_LISTA, lista); guardarPrecio(it, fila, true); };
     const inP = fila.querySelector('.inPrecio');
     inP.onchange = () => { it.precio = inP.value === '' ? null : Number(inP.value); guardarLocal(CLAVE_LISTA, lista); guardarPrecio(it, fila); };
     cont.appendChild(fila);
@@ -326,16 +333,19 @@ function pintar() {
 function refrescarVistas() { // sin perder lo que se está escribiendo
   $('lista').querySelectorAll('.item').forEach((f, i) => { const it = lista[i]; if (!it) return; const v = f.querySelector('.vista'); v.innerHTML = ''; v.appendChild(vistaPrevia(it)); });
 }
-async function guardarPrecio(it, fila) {
+async function guardarPrecio(it, fila, soloMarca) {
   refrescarVistas();
-  const p = precioDe(it);
+  const p = precioDe(it), sinPrecio = p == null || p === '' || isNaN(p);
   const marca = fila.querySelector('.guardado');
-  if (p == null || p === '' || isNaN(p)) return;
+  if (sinPrecio && !soloMarca) return;
   marca.textContent = 'Guardando…'; marca.classList.remove('error');
   try {
-    await api({ accion: 'etq_precio', codigo: it.c, precio: p, producto: it.nombre || '' });
+    const datos = { accion: 'etq_precio', codigo: it.c, precio: sinPrecio ? '' : p, producto: it.nombre || '' };
+    if (it.marca != null) datos.marca = it.marca;
+    await api(datos);
     if (!catalogo[it.c]) catalogo[it.c] = { c: it.c, cat: '', p: '', pres: it.nombre || '', precio: null };
-    catalogo[it.c].precio = Number(p);
+    if (!sinPrecio) catalogo[it.c].precio = Number(p);
+    if (it.marca != null) catalogo[it.c].marca = it.marca;
     if (it.nombre && !catalogo[it.c].p) catalogo[it.c].pres = it.nombre;
     guardarLocal(CLAVE_CATALOGO, catalogo);
     marca.textContent = '✓ Guardado';
