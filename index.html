@@ -165,6 +165,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 /* reporte */
 .rep-res{background:var(--surface-2);border-radius:12px;padding:14px;font-weight:600}
 .rep-res span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:2px}
+.adm-fil{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-top:-4px}
+.adm-fil select{padding:9px 10px;font-size:.88rem;font-weight:600}
 .seg.ancho{display:flex;align-self:stretch}.seg.ancho button{flex:1;padding:10px 8px}
 </style>
 </head>
@@ -192,8 +194,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <button class="chip" data-f="atendidos" aria-pressed="false">Atendidos</button>
     <button class="chip" data-f="admin" aria-pressed="false" hidden>Todos los displays</button>
   </div>
+  <div class="adm-fil gut" id="adm-fil" hidden>
+    <select id="af-disp" aria-label="Filtrar por display"></select>
+    <select id="af-pdv" aria-label="Filtrar por PDV"></select>
+  </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 18</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 19</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -320,7 +326,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 18</div>
+    <div class="m-ver">Escáner en vivo · Versión 19</div>
   </nav>
 </div>
 
@@ -429,7 +435,7 @@ function cerrar(id){$(id).hidden=true;if([...document.querySelectorAll(".pant")]
 /* ---------- estado ---------- */
 const REGLAS_DEF={dias:{CCN:7,CDN:10},excepciones:[{producto:"PRIX COLA",contiene:["355"],dias:7},{producto:"PRIX COLA",contiene:["500"],dias:7},{producto:"PRIX COLA",contiene:["1200","2000"],dias:0},{producto:"YUPI",dias:3}]};
 const S={cat:{displays:[],productos:{CCN:[],CDN:[]},presentaciones:{CCN:{},CDN:{}}},regs:[],codigos:[],reglas:REGLAS_DEF,
-  ctx:{display:"",pdv:""},filtro:"pdv",q:"",reg:null,guardando:false};
+  ctx:{display:"",pdv:""},filtro:"pdv",q:"",reg:null,guardando:false,af:{disp:"",pdv:""}};
 try{const c=JSON.parse(ls.get("esc-ctx")||"null");if(c&&c.display)S.ctx=c}catch(e){}
 const clave=(c,p,x)=>[c,p,x].map(s=>String(s||"").trim().toUpperCase()).join("|");
 function porCodigo(cod){return S.codigos.find(c=>c.codigo===cod)}
@@ -446,21 +452,40 @@ function diasRet(r){return dias(fechaRetiro(r))}
 function nivel(n){return n<=0?"vencido":n<=3?"critico":n<=7?"pronto":"ok"}
 function txtRet(n){return n<0?`Retiro atrasado ${-n} d`:n===0?"Retirar hoy":n===1?"Retirar mañana":`Retirar en ${n} días`}
 
+/* ---------- filtro del administrador: display y PDV ---------- */
+function pasaAdm(r){return(!S.af.disp||r.display===S.af.disp)&&(!S.af.pdv||r.pdv===S.af.pdv)}
+function pintarAdm(){
+  const caja=$("adm-fil");caja.hidden=S.filtro!=="admin";if(caja.hidden)return;
+  const pend=S.regs.filter(r=>r.estado!=="atendido"),cuenta=(f)=>pend.filter(f).length;
+  const unicos=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),"es"));
+  const ds=unicos([...S.cat.displays.map(d=>d.nombre),...S.regs.map(r=>r.display)]);
+  if(S.af.disp&&!ds.includes(S.af.disp))S.af.disp="";
+  $("af-disp").innerHTML=`<option value="">Todos los displays (${pend.length})</option>`+ds.map(d=>`<option value="${esc(d)}" ${d===S.af.disp?"selected":""}>${esc(d)} (${cuenta(r=>r.display===d)})</option>`).join("");
+  const enDisp=r=>!S.af.disp||r.display===S.af.disp;
+  const ps=unicos([...S.cat.displays.filter(d=>!S.af.disp||d.nombre===S.af.disp).flatMap(d=>d.pdvs||[]),...S.regs.filter(enDisp).map(r=>r.pdv)]);
+  if(S.af.pdv&&!ps.includes(S.af.pdv))S.af.pdv="";
+  $("af-pdv").innerHTML=`<option value="">Todos los PDV (${cuenta(enDisp)})</option>`+ps.map(p=>`<option value="${esc(p)}" ${p===S.af.pdv?"selected":""}>${esc(p)} (${cuenta(r=>enDisp(r)&&r.pdv===p)})</option>`).join("");
+}
+$("af-disp").onchange=e=>{S.af.disp=e.target.value;S.af.pdv="";renderLista()};
+$("af-pdv").onchange=e=>{S.af.pdv=e.target.value;renderLista()};
+
 /* ---------- lista ---------- */
 function visibles(){
   return S.regs.filter(r=>{
     if(S.filtro==="atendidos"){if(r.estado!=="atendido")return false}else if(r.estado==="atendido")return false;
     if(S.filtro==="pdv"&&(r.pdv!==S.ctx.pdv||r.display!==S.ctx.display))return false;
     if(S.filtro!=="pdv"&&S.filtro!=="admin"&&S.ctx.display&&r.display!==S.ctx.display)return false;
+    if(S.filtro==="admin"&&!pasaAdm(r))return false;
     if(S.q&&!coincide([r.producto,r.presentacion,r.pdv,r.lote,codigoDe(r)].join(" "),S.q))return false;
     return true}).sort((a,b)=>(fechaRetiro(a)).localeCompare(fechaRetiro(b))||(a.fecha||"").localeCompare(b.fecha||""));
 }
 function renderLista(){
   $("ctx-txt").textContent=SES?`${SES.display} · ${S.ctx.pdv||"elige tu PDV"}${esAdmin()?" · Admin":""}`:"Toca aquí para entrar con tu PIN";
   document.querySelector('#chips [data-f="admin"]').hidden=!esAdmin();if(S.filtro==="admin"&&!esAdmin())S.filtro="pdv";
+  pintarAdm();
   const rows=visibles();
   // aviso
-  const pend=S.regs.filter(r=>r.estado!=="atendido"&&(S.filtro!=="pdv"||(r.pdv===S.ctx.pdv&&r.display===S.ctx.display))&&(S.filtro==="admin"||!S.ctx.display||r.display===S.ctx.display));
+  const pend=S.regs.filter(r=>r.estado!=="atendido"&&(S.filtro!=="pdv"||(r.pdv===S.ctx.pdv&&r.display===S.ctx.display))&&(S.filtro==="admin"?pasaAdm(r):(!S.ctx.display||r.display===S.ctx.display)));
   const ya=pend.filter(r=>diasRet(r)<=0).length,semana=pend.filter(r=>{const n=diasRet(r);return n>0&&n<=7}).length;
   const av=$("aviso");av.hidden=S.filtro==="atendidos"||!S.ctx.display;
   av.className="aviso gut"+(ya||semana?"":" ok");
@@ -476,7 +501,7 @@ function renderLista(){
       <div>
         <div class="cab"><span class="fv">Vence ${fLarga(r.fecha)}</span><span class="cat">${esc(r.categoria)}</span></div>
         <div class="nm">${esc(nombre)}</div>
-        <div class="cod">${cod?esc(cod)+" · ":""}${esc(r.cantidad)} und${S.filtro==="admin"?" · "+esc(r.display)+" · "+esc(r.pdv):S.filtro!=="pdv"?" · "+esc(r.pdv):""}</div>
+        <div class="cod">${cod?esc(cod)+" · ":""}${esc(r.cantidad)} und${S.filtro==="admin"?(S.af.disp?"":" · "+esc(r.display))+(S.af.pdv?"":" · "+esc(r.pdv)):S.filtro!=="pdv"?" · "+esc(r.pdv):""}</div>
         <div class="pie">${done?`<span class="mini">Atendido</span>`:`<span class="pill n-${k}">${txtRet(n)}</span>`}
           ${done?`<button class="btn-s" data-act="estado">Reabrir</button>`:n<=0?`<button class="btn-s" data-act="estado">Atendido</button>`:`<span class="mini" style="margin-left:auto">Retirar el ${fCorta(fechaRetiro(r))}</span>`}</div>
       </div></div>`}).join("")
