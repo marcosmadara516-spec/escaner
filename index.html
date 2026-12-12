@@ -191,6 +191,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .of-pie{color:var(--muted);font-size:.86rem;margin-top:10px}
 .of-nota{color:var(--amber);font-size:.86rem;margin-top:4px}
 .of-fin{display:inline-block;margin-top:10px;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);background:var(--cs)}
+.of-tag{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--oro);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:99px}
+.of-ahora b{white-space:nowrap}.of-ahora .xq{margin-right:.25em}.of-pre.cant .of-ahora b{font-size:clamp(1.35rem,6.6vw,1.85rem)}.of-pre.cant{gap:6px 12px}.of-pre.cant .of-pct{padding:7px 10px}
+.of-comb{color:var(--oro);font-size:.86rem;margin-top:4px;font-weight:600}
 .of-prev{background:var(--green-soft);color:var(--green);border-radius:12px;padding:12px 14px;font-weight:700}
 .adm-fil{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-top:-4px}
 .adm-fil select{padding:9px 10px;font-size:.88rem;font-weight:600}
@@ -226,7 +229,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 21</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 22</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -357,7 +360,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 21</div>
+    <div class="m-ver">Escáner en vivo · Versión 22</div>
   </nav>
 </div>
 
@@ -425,13 +428,20 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <label class="f">Grupo (pestaña)<input id="ofe-gru" list="ofe-grupos" maxlength="40" placeholder="Ej. Cervezas Artesanales"></label>
     </div>
     <datalist id="ofe-grupos"></datalist>
+    <div class="f">Tipo de oferta<div class="seg ancho" id="ofe-tipo"><button type="button" data-v="1" aria-pressed="true">Precio rebajado</button><button type="button" data-v="n" aria-pressed="false">Por cantidad (2 x C$…)</button></div></div>
+    <div class="row2" id="ofe-cant-box" hidden>
+      <label class="f"><span>Llevando (unidades) <span class="req">*</span></span><input id="ofe-cant" type="number" inputmode="numeric" step="1" min="2" max="99" value="2"></label>
+      <label class="f">Promoción<input id="ofe-promo" list="ofe-promos" maxlength="40" placeholder="Ej. Cervezas CCN"></label>
+    </div>
+    <datalist id="ofe-promos"></datalist>
+    <p class="mini" id="ofe-cant-info" hidden style="margin:-6px 0 0">Los productos con el mismo nombre de promoción se pueden combinar (ej. 1 Boreal + 1 Lado Oscuro).</p>
     <div class="row2">
-      <label class="f"><span>Antes C$ <span class="req">*</span></span><input id="ofe-antes" type="number" inputmode="decimal" step="0.01" min="0"></label>
-      <label class="f"><span>Ahora C$ <span class="req">*</span></span><input id="ofe-ahora" type="number" inputmode="decimal" step="0.01" min="0"></label>
+      <label class="f"><span id="ofe-antes-l">Antes C$ <span class="req">*</span></span><input id="ofe-antes" type="number" inputmode="decimal" step="0.01" min="0"></label>
+      <label class="f"><span id="ofe-ahora-l">Ahora C$ <span class="req">*</span></span><input id="ofe-ahora" type="number" inputmode="decimal" step="0.01" min="0"></label>
     </div>
     <div class="of-prev" id="ofe-prev" hidden></div>
     <label class="f"><span>Hasta <span class="req">*</span></span><input id="ofe-hasta" type="date"></label>
-    <label class="f">Nota (opcional)<input id="ofe-nota" maxlength="120" placeholder="Ej. Se combina con 3 artículos más de la misma promoción"></label>
+    <label class="f">Nota (opcional)<input id="ofe-nota" maxlength="120" placeholder="Ej. Solo en presentación de lata"></label>
     <div id="ofe-err" class="err"></div>
     <button class="btn pri big" id="ofe-ok" type="button">Guardar oferta</button>
     <button class="btn big" id="ofe-del" type="button" hidden style="color:var(--red)">Eliminar oferta</button>
@@ -1145,12 +1155,15 @@ function pintarOfertas(){
   $("of-chips").innerHTML=`<button class="chip" type="button" data-g="" aria-pressed="${!OF.grupo}">Todas <i>${L.length}</i></button>`+
     (grupos.length>1?grupos.map(g=>`<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${OF.grupo===g}">${esc(g)} <i>${L.filter(o=>(o.grupo||"Otros")===g).length}</i></button>`).join(""):"");
   const vis=L.filter(o=>!OF.grupo||(o.grupo||"Otros")===OF.grupo);
-  $("of-lista").innerHTML=vis.length?vis.map(o=>{const pct=Math.round((1-o.ahora/o.antes)*100),[ft,fk]=finTxt(o);
+  $("of-lista").innerHTML=vis.length?vis.map(o=>{const pct=Math.round((1-o.ahora/o.antes)*100),[ft,fk]=finTxt(o),n=Number(o.cantidad)||1;
+    const comb=n>1&&o.promo?L.filter(x=>x!==o&&!x.vencida&&(Number(x.cantidad)||1)>1&&String(x.promo||"").toUpperCase()===o.promo.toUpperCase()).length:0;
     return `<div class="of-card ${esAdmin()?"admin":""} ${o.vencida?"venc":""}" data-id="${esc(o.id)}">
       <div class="of-nm">${esc(o.producto)}</div>${o.codigo?`<div class="of-cod">${esc(o.codigo)}</div>`:""}
-      <div class="of-pre"><div class="of-antes"><small>Antes</small><b>C$${dinero(o.antes)}</b></div>
-        <div class="of-ahora"><small>Ahora</small><b>C$${dinero(o.ahora)}</b></div><span class="of-pct">-${pct}%</span></div>
+      ${n>1?`<span class="of-tag">Por cantidad${o.promo?" · "+esc(o.promo):""}</span>`:""}
+      <div class="of-pre ${n>1?"cant":""}"><div class="of-antes"><small>Antes</small><b>C$${dinero(o.antes)}</b></div>
+        <div class="of-ahora"><small>${n>1?"Llevando "+n:"Ahora"}</small><b>${n>1?`<span class="xq">${n} x</span>`:""}C$${dinero(o.ahora)}</b></div><span class="of-pct">-${pct}%</span></div>
       <div class="of-pie">Ahorro C$${dinero(o.antes-o.ahora)} · Hasta ${fCompleta(o.hasta)} · Precios con IVA</div>
+      ${comb?`<div class="of-comb">Se combina con ${comb} ${comb===1?"artículo más":"artículos más"} de la misma promoción</div>`:""}
       ${o.nota?`<div class="of-nota">${esc(o.nota)}</div>`:""}
       <span class="of-fin n-${fk}" style="--c:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"});--cs:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"}-soft)">${ft}</span></div>`}).join("")
     :`<div class="vacio"><b>No hay ofertas vigentes</b>${esAdmin()?"Toca “+ Nueva” para agregar la primera.":"Cuando haya promociones aparecerán aquí."}</div>`;
@@ -1172,13 +1185,27 @@ async function catalogoPrecios(){if(OF.cat)return OF.cat;try{const j=await post(
   return OF.cat}
 function nombreOf(k){return k?(k.np||tituloOf(k.pres||k.p||"")):""}
 function tituloOf(t){t=String(t||"").trim();if(!t||t!==t.toUpperCase())return t;return t.toLowerCase().replace(/(^|\s)([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(\d+)\s?(Ml|Gr|G|L|Oz)\b/g,(m,n,u)=>n+u.toLowerCase())}
-function previewOf(){const a=Number($("ofe-antes").value),b=Number($("ofe-ahora").value),el=$("ofe-prev");
-  if(a>0&&b>0&&b<a){el.hidden=false;el.textContent=`-${Math.round((1-b/a)*100)}% · Ahorro C$${dinero(a-b)}`}else el.hidden=true}
+function cantOf(){return OF.tipo==="n"?Math.max(2,Math.floor(Number($("ofe-cant").value)||2)):1}
+function previewOf(){const a=Number($("ofe-antes").value),b=Number($("ofe-ahora").value),el=$("ofe-prev"),n=cantOf();
+  if(a>0&&b>0&&b<a){el.hidden=false;el.textContent=(n>1?`${n} x C$${dinero(b)} · `:"")+`-${Math.round((1-b/a)*100)}% · Ahorro C$${dinero(a-b)}`}else el.hidden=true}
+// Por cantidad: "Antes" = precio normal de las N unidades (ej. 2 × C$86.00 = C$172.00)
+function ponerTipo(t){OF.tipo=t;$("ofe-tipo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===t));
+  $("ofe-cant-box").hidden=$("ofe-cant-info").hidden=t!=="n";etiquetasPrecioOf()}
+function etiquetasPrecioOf(){const n=cantOf();
+  $("ofe-antes-l").innerHTML=(n>1?`Antes C$ (las ${n})`:"Antes C$")+' <span class="req">*</span>';
+  $("ofe-ahora-l").innerHTML=(n>1?`Ahora C$ (las ${n})`:"Ahora C$")+' <span class="req">*</span>'}
+function antesAuto(){const u=Number(OF.unit)||0;if(!u)return;const a=Number($("ofe-antes").value);
+  // solo se recalcula si el precio de antes lo puso la app (no si lo escribiste tú)
+  if(!$("ofe-antes").value||Math.abs(a-OF.antesAuto)<0.005){OF.antesAuto=Math.round(u*cantOf()*100)/100;$("ofe-antes").value=OF.antesAuto}}
+$("ofe-tipo").onclick=e=>{const b=e.target.closest("button");if(!b)return;ponerTipo(b.dataset.v);antesAuto();previewOf()};
+$("ofe-cant").oninput=()=>{etiquetasPrecioOf();antesAuto();previewOf()};
 function abrirEditorOferta(o){
   if(!esAdmin())return;OF.edit=o||null;$("p-ofed-t").textContent=o?"Editar oferta":"Nueva oferta";$("ofe-err").textContent="";
   $("ofe-cod").value=o?o.codigo:"";$("ofe-nom").value=o?o.producto:"";$("ofe-gru").value=o?o.grupo:(OF.grupo||"");
   $("ofe-antes").value=o?o.antes:"";$("ofe-ahora").value=o?o.ahora:"";$("ofe-nota").value=o?o.nota:"";
   $("ofe-hasta").value=o?o.hasta:(ultHasta||iso(new Date(hoy().getTime()+7*864e5)));
+  OF.unit=0;OF.antesAuto=-1;const n0=o?Number(o.cantidad)||1:1;$("ofe-cant").value=n0>1?n0:2;$("ofe-promo").value=o&&o.promo||"";ponerTipo(n0>1?"n":"1");
+  $("ofe-promos").innerHTML=[...new Set(OF.lista.map(x=>x.promo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
   OFCAT=o&&o.categoria?o.categoria:"CCN";$("ofe-cat").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===OFCAT));
   $("ofe-grupos").innerHTML=[...new Set(OF.lista.map(x=>x.grupo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
   $("ofe-del").hidden=!o;$("ofe-del").dataset.ok="";$("ofe-del").textContent="Eliminar oferta";
@@ -1191,7 +1218,7 @@ async function llenarDesdeCodigo(c,deNombre){
   const nom=nombreOf(k)||tituloOf((cd&&(cd.presentacion||cd.producto))||"");
   if(nom&&(!deNombre&&!$("ofe-nom").value.trim()))$("ofe-nom").value=nom;
   if(deNombre)$("ofe-cod").value=c;
-  if(k&&k.precio&&!$("ofe-antes").value){$("ofe-antes").value=k.precio;previewOf()}
+  OF.unit=k&&k.precio?Number(k.precio):0;if(OF.unit&&!$("ofe-antes").value){OF.antesAuto=-1;antesAuto();previewOf()}
   const ct=(k&&k.cat)||(cd&&cd.categoria);if(ct&&["CCN","CDN"].includes(String(ct).toUpperCase())){OFCAT=String(ct).toUpperCase();$("ofe-cat").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===OFCAT))}
   $("ofe-info").textContent=nom?"Producto encontrado"+(k&&k.precio?` · precio normal C$${dinero(k.precio)}`:" · sin precio normal guardado"):"Código no encontrado: escribe el nombre y los precios."}
 $("ofe-cod").onchange=()=>{OF.codDeNombre=false;const c=normCod($("ofe-cod").value);if(!c)return;$("ofe-cod").value=c;llenarDesdeCodigo(c,false)};
@@ -1203,11 +1230,13 @@ $("ofe-nom").addEventListener("input",async()=>{const v=$("ofe-nom").value.trim(
     $("ofe-info").textContent="Producto que no está en el catálogo: escribe el código (si tiene) y los precios."}});
 $("ofe-ok").onclick=async()=>{const err=$("ofe-err");err.textContent="";
   const o={id:OF.edit?OF.edit.id:"",codigo:normCod($("ofe-cod").value),producto:$("ofe-nom").value.trim(),categoria:OFCAT,grupo:$("ofe-gru").value.trim(),
-    antes:Number($("ofe-antes").value),ahora:Number($("ofe-ahora").value),hasta:$("ofe-hasta").value,nota:$("ofe-nota").value.trim()};
+    antes:Number($("ofe-antes").value),ahora:Number($("ofe-ahora").value),hasta:$("ofe-hasta").value,nota:$("ofe-nota").value.trim(),
+    cantidad:cantOf(),promo:OF.tipo==="n"?$("ofe-promo").value.replace(/\s+/g," ").trim():""};
   if(o.producto.length<2)return err.textContent="Escribe el nombre del producto.";
   if(!(o.antes>0)||!(o.ahora>0))return err.textContent="Escribe el precio de antes y el de oferta.";
   if(o.ahora>=o.antes)return err.textContent="El precio de oferta debe ser menor que el de antes.";
   if(!o.hasta)return err.textContent="Elige hasta qué fecha es la oferta.";
+  if(OF.tipo==="n"&&!(Number($("ofe-cant").value)>=2))return err.textContent="En oferta por cantidad, “Llevando” debe ser 2 o más.";
   const b=$("ofe-ok");b.disabled=true;b.textContent="Guardando…";
   try{const j=await post({accion:"etq_oferta_guardar",display:SES.display,token:SES.token,oferta:o});OF.lista=j.ofertas||[];OF.hoy=j.hoy||OF.hoy;ultHasta=o.hasta;
     cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast(OF.edit?"Oferta actualizada":"Oferta agregada")}
