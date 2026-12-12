@@ -165,6 +165,33 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 /* reporte */
 .rep-res{background:var(--surface-2);border-radius:12px;padding:14px;font-weight:600}
 .rep-res span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:2px}
+/* ofertas */
+:root{--oro:#b5730a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--oro:#f2b84b}}
+:root[data-theme="dark"]{--oro:#f2b84b}
+.of-cab{display:flex;align-items:center;gap:8px}
+.of-num{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.of-chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;background:var(--bg)}
+.of-chips::-webkit-scrollbar{display:none}
+.of-chips .chip{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:.92rem}
+.of-chips .chip i{font-style:normal;background:var(--surface-2);color:var(--muted);border-radius:99px;padding:1px 8px;font-size:.8rem}
+.of-chips .chip[aria-pressed="true"]{background:var(--oro);border-color:var(--oro);color:#fff}
+.of-chips .chip[aria-pressed="true"] i{background:#fff;color:var(--oro)}
+.of-lista{padding:0 max(14px,env(safe-area-inset-left,0px)) 24px}
+.of-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px;box-shadow:0 2px 8px rgb(0 0 0 / .05)}
+.of-card.admin{cursor:pointer}.of-card.venc{opacity:.6}
+.of-nm{font-weight:700;font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+.of-cod{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.of-pre{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px 18px;margin-top:12px}
+.of-pre small{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.of-antes b{font-size:1.15rem;color:var(--muted);text-decoration:line-through;font-weight:600}
+.of-ahora small{color:var(--oro);font-weight:700}
+.of-ahora b{font-family:var(--f-display);font-size:2.1rem;line-height:1;color:var(--oro);font-weight:700;letter-spacing:.01em}
+.of-pct{align-self:center;background:var(--green-soft);color:var(--green);font-weight:700;padding:8px 14px;border-radius:14px;font-size:1rem}
+.of-pie{color:var(--muted);font-size:.86rem;margin-top:10px}
+.of-nota{color:var(--amber);font-size:.86rem;margin-top:4px}
+.of-fin{display:inline-block;margin-top:10px;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);background:var(--cs)}
+.of-prev{background:var(--green-soft);color:var(--green);border-radius:12px;padding:12px 14px;font-weight:700}
 .adm-fil{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-top:-4px}
 .adm-fil select{padding:9px 10px;font-size:.88rem;font-weight:600}
 .seg.ancho{display:flex;align-self:stretch}.seg.ancho button{flex:1;padding:10px 8px}
@@ -199,7 +226,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 19</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 20</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -305,6 +332,10 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
       <span>Reporte de fechas próximas<small>Descargar en PDF</small></span>
     </button>
+    <button class="m-op" id="m-of" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><path d="M8 9h.01M15 11l-4 4M11 11h.01M15 15h.01" stroke-linecap="round"/></svg>
+      <span>Ofertas<small id="m-of-sub">Precios en promoción</small></span>
+    </button>
     <a class="m-op" id="m-etq" href="etiquetas.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>
       <span>Crear etiquetas de precio<small>Escanear e imprimir 6 × 3 cm</small></span>
@@ -326,7 +357,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 19</div>
+    <div class="m-ver">Escáner en vivo · Versión 20</div>
   </nav>
 </div>
 
@@ -370,6 +401,39 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <label class="f">Presentación / gramaje <span class="req">*</span><input id="prod-pres" placeholder="Ej. CERVEZA GALLO BOTELLA 350 ML 6 PACK" autocomplete="off" maxlength="120" style="text-transform:uppercase"></label>
     <div class="rep-res" id="prod-exist" hidden></div>
     <button class="btn pri big" id="prod-ok" type="button">Guardar en el catálogo</button>
+  </div></div>
+</section>
+
+<!-- Ofertas -->
+<section class="pant" id="p-of" hidden aria-labelledby="p-of-t">
+  <div class="pant-h of-cab"><b id="p-of-t">Ofertas</b><span class="of-num" id="of-num">…</span>
+    <button class="btn pri" id="of-nueva" type="button" hidden>+ Nueva</button><button class="btn" id="of-x" type="button">Cerrar</button></div>
+  <div class="of-chips" id="of-chips"></div>
+  <div class="pant-b"><div class="of-lista" id="of-lista"><div class="cargando">Cargando ofertas…</div></div></div>
+</section>
+
+<!-- Editar oferta (solo administradores) -->
+<section class="pant" id="p-ofed" hidden aria-labelledby="p-ofed-t">
+  <div class="pant-h"><b id="p-ofed-t">Nueva oferta</b><button class="btn" id="ofed-x" type="button">Cancelar</button></div>
+  <div class="pant-b"><div class="in gut">
+    <label class="f">Código de barras<input id="ofe-cod" inputmode="numeric" autocomplete="off" placeholder="Ej. 7436004000075"></label>
+    <p class="mini" id="ofe-info" style="margin:-6px 0 0">Escribe el código y se llenan el nombre y el precio normal.</p>
+    <label class="f"><span>Producto <span class="req">*</span></span><input id="ofe-nom" maxlength="80" placeholder="Ej. Cerveza Boreal Botella x6"></label>
+    <div class="row2">
+      <div class="f">Categoría<div class="seg ancho" id="ofe-cat"><button type="button" data-v="CCN" aria-pressed="true">CCN</button><button type="button" data-v="CDN" aria-pressed="false">CDN</button></div></div>
+      <label class="f">Grupo (pestaña)<input id="ofe-gru" list="ofe-grupos" maxlength="40" placeholder="Ej. Cervezas Artesanales"></label>
+    </div>
+    <datalist id="ofe-grupos"></datalist>
+    <div class="row2">
+      <label class="f"><span>Antes C$ <span class="req">*</span></span><input id="ofe-antes" type="number" inputmode="decimal" step="0.01" min="0"></label>
+      <label class="f"><span>Ahora C$ <span class="req">*</span></span><input id="ofe-ahora" type="number" inputmode="decimal" step="0.01" min="0"></label>
+    </div>
+    <div class="of-prev" id="ofe-prev" hidden></div>
+    <label class="f"><span>Hasta <span class="req">*</span></span><input id="ofe-hasta" type="date"></label>
+    <label class="f">Nota (opcional)<input id="ofe-nota" maxlength="120" placeholder="Ej. Se combina con 3 artículos más de la misma promoción"></label>
+    <div id="ofe-err" class="err"></div>
+    <button class="btn pri big" id="ofe-ok" type="button">Guardar oferta</button>
+    <button class="btn big" id="ofe-del" type="button" hidden style="color:var(--red)">Eliminar oferta</button>
   </div></div>
 </section>
 
@@ -1041,7 +1105,7 @@ function cargar(d){S.cat=d.catalogo||S.cat;S.regs=d.registros||[];S.codigos=d.co
     if(!d){d={nombre:S.ctx.display,pdvs:[]};S.cat.displays.push(d)}          // display recién agregado: se mantiene
     d.pdvs=(d.pdvs||[]).filter(Boolean);if(S.ctx.pdv&&!d.pdvs.includes(S.ctx.pdv))d.pdvs.push(S.ctx.pdv)}}
 async function refrescar(aviso){if(!SES){if(aviso)abrirEntrar();return}$("btn-act").disabled=true;
-  try{cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado")}
+  try{cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado");cargarOfertas(!$("p-of").hidden)}
   catch(e){if(e.sesion){salir(e.message);return}if(aviso)toast("No se pudo actualizar. Revisa tu conexión.");else $("lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e&&e.message||"Revisa tu conexión y recarga.")}</div>`}
   finally{$("btn-act").disabled=false}}
 $("btn-act").onclick=()=>refrescar(true);
@@ -1061,6 +1125,85 @@ $("menu").addEventListener("click",e=>{if(e.target.id==="menu")cerrarMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden)cerrarMenu()});
 $("m-cambiar").onclick=$("m-ctx").onclick=()=>{cerrarMenu();SES?abrirPdv():abrirEntrar()};
 $("m-reporte").onclick=()=>{cerrarMenu();if(!SES||!S.ctx.pdv){SES?abrirPdv():abrirEntrar();toast("Primero entra con tu PIN y elige tu PDV");return}pintarRep();abrir("p-rep")};
+
+/* ---------- ofertas: todos las ven, solo administradores las modifican ---------- */
+const OF={lista:[],grupo:"",hoy:"",cat:null,edit:null,cargada:false};
+const dinero=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function diasEntre(a,b){const p=x=>{const[y,m,d]=x.split("-").map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
+function finTxt(o){if(o.vencida)return["Terminó el "+fCorta(o.hasta),"vencido"];const n=diasEntre(OF.hoy,o.hasta);
+  return n<=0?["Termina hoy","vencido"]:n===1?["Termina mañana","critico"]:n<=3?[`Termina en ${n} días`,"critico"]:[`Termina en ${n} días`,"ok"]}
+async function cargarOfertas(mostrar){if(!SES)return;
+  try{const j=await post({accion:"etq_ofertas",display:SES.display,token:SES.token});OF.lista=j.ofertas||[];OF.hoy=j.hoy||iso(hoy());OF.cargada=true;
+    const vig=OF.lista.filter(o=>!o.vencida).length;$("m-of-sub").textContent=vig?`${vig} ${vig===1?"oferta vigente":"ofertas vigentes"}`:"Sin ofertas vigentes";
+    if(mostrar)pintarOfertas()}
+  catch(e){if(e.sesion){cerrar("p-of");return salir(e.message)}if(mostrar){$("of-lista").innerHTML=`<div class="vacio"><b>No se pudieron cargar</b>${esc(e.message)}</div>`;$("of-num").textContent="—"}}}
+function pintarOfertas(){
+  const L=OF.lista.slice().sort((a,b)=>(a.vencida-b.vencida)||String(a.grupo).localeCompare(String(b.grupo),"es")||String(a.hasta).localeCompare(String(b.hasta))||String(a.producto).localeCompare(String(b.producto),"es"));
+  const grupos=[...new Set(L.map(o=>o.grupo||"Otros"))];if(OF.grupo&&!grupos.includes(OF.grupo))OF.grupo="";
+  const vig=L.filter(o=>!o.vencida).length;$("of-num").textContent=`${vig} ${vig===1?"oferta":"ofertas"}`;$("of-nueva").hidden=!esAdmin();
+  $("of-chips").innerHTML=`<button class="chip" type="button" data-g="" aria-pressed="${!OF.grupo}">Todas <i>${L.length}</i></button>`+
+    (grupos.length>1?grupos.map(g=>`<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${OF.grupo===g}">${esc(g)} <i>${L.filter(o=>(o.grupo||"Otros")===g).length}</i></button>`).join(""):"");
+  const vis=L.filter(o=>!OF.grupo||(o.grupo||"Otros")===OF.grupo);
+  $("of-lista").innerHTML=vis.length?vis.map(o=>{const pct=Math.round((1-o.ahora/o.antes)*100),[ft,fk]=finTxt(o);
+    return `<div class="of-card ${esAdmin()?"admin":""} ${o.vencida?"venc":""}" data-id="${esc(o.id)}">
+      <div class="of-nm">${esc(o.producto)}</div>${o.codigo?`<div class="of-cod">${esc(o.codigo)}</div>`:""}
+      <div class="of-pre"><div class="of-antes"><small>Antes</small><b>C$${dinero(o.antes)}</b></div>
+        <div class="of-ahora"><small>Ahora</small><b>C$${dinero(o.ahora)}</b></div><span class="of-pct">-${pct}%</span></div>
+      <div class="of-pie">Ahorro C$${dinero(o.antes-o.ahora)} · Hasta ${fCompleta(o.hasta)} · Precios con IVA</div>
+      ${o.nota?`<div class="of-nota">${esc(o.nota)}</div>`:""}
+      <span class="of-fin n-${fk}" style="--c:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"});--cs:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"}-soft)">${ft}</span></div>`}).join("")
+    :`<div class="vacio"><b>No hay ofertas vigentes</b>${esAdmin()?"Toca “+ Nueva” para agregar la primera.":"Cuando haya promociones aparecerán aquí."}</div>`;
+}
+$("m-of").onclick=()=>{cerrarMenu();if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}
+  if(OF.cargada)pintarOfertas();else{$("of-lista").innerHTML=`<div class="cargando">Cargando ofertas…</div>`;$("of-chips").innerHTML=""}
+  abrir("p-of");cargarOfertas(true)};
+$("of-x").onclick=()=>cerrar("p-of");
+$("of-chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;OF.grupo=c.dataset.g;pintarOfertas()};
+$("of-lista").onclick=e=>{if(!esAdmin())return;const c=e.target.closest(".of-card");if(!c)return;abrirEditorOferta(OF.lista.find(o=>o.id===c.dataset.id))};
+$("of-nueva").onclick=()=>abrirEditorOferta(null);
+// ---- editor (solo admin)
+let OFCAT="CCN",ultHasta="";
+async function catalogoPrecios(){if(OF.cat)return OF.cat;try{const j=await post({accion:"etq_data"});OF.cat={};(j.items||[]).forEach(x=>OF.cat[normCod(x.c)]=x)}catch(e){OF.cat={}}return OF.cat}
+function tituloOf(t){t=String(t||"").trim();if(!t||t!==t.toUpperCase())return t;return t.toLowerCase().replace(/(^|\s)([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(\d+)\s?(Ml|Gr|G|L|Oz)\b/g,(m,n,u)=>n+u.toLowerCase())}
+function previewOf(){const a=Number($("ofe-antes").value),b=Number($("ofe-ahora").value),el=$("ofe-prev");
+  if(a>0&&b>0&&b<a){el.hidden=false;el.textContent=`-${Math.round((1-b/a)*100)}% · Ahorro C$${dinero(a-b)}`}else el.hidden=true}
+function abrirEditorOferta(o){
+  if(!esAdmin())return;OF.edit=o||null;$("p-ofed-t").textContent=o?"Editar oferta":"Nueva oferta";$("ofe-err").textContent="";
+  $("ofe-cod").value=o?o.codigo:"";$("ofe-nom").value=o?o.producto:"";$("ofe-gru").value=o?o.grupo:(OF.grupo||"");
+  $("ofe-antes").value=o?o.antes:"";$("ofe-ahora").value=o?o.ahora:"";$("ofe-nota").value=o?o.nota:"";
+  $("ofe-hasta").value=o?o.hasta:(ultHasta||iso(new Date(hoy().getTime()+7*864e5)));
+  OFCAT=o&&o.categoria?o.categoria:"CCN";$("ofe-cat").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===OFCAT));
+  $("ofe-grupos").innerHTML=[...new Set(OF.lista.map(x=>x.grupo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
+  $("ofe-del").hidden=!o;$("ofe-del").dataset.ok="";$("ofe-del").textContent="Eliminar oferta";
+  $("ofe-info").textContent="Escribe el código y se llenan el nombre y el precio normal.";previewOf();abrir("p-ofed");catalogoPrecios()}
+$("ofed-x").onclick=()=>cerrar("p-ofed");
+$("ofe-cat").onclick=e=>{const b=e.target.closest("button");if(!b)return;OFCAT=b.dataset.v;$("ofe-cat").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("ofe-antes").oninput=$("ofe-ahora").oninput=previewOf;
+$("ofe-cod").onchange=async()=>{const c=normCod($("ofe-cod").value);if(!c)return;$("ofe-cod").value=c;
+  const cat=await catalogoPrecios(),k=cat[c],cd=porCodigo(c);
+  const nom=(k&&k.np)||tituloOf((k&&(k.pres||k.p))||(cd&&(cd.presentacion||cd.producto))||"");
+  if(nom&&!$("ofe-nom").value.trim())$("ofe-nom").value=nom;
+  if(k&&k.precio&&!$("ofe-antes").value){$("ofe-antes").value=k.precio;previewOf()}
+  const ct=(k&&k.cat)||(cd&&cd.categoria);if(ct&&["CCN","CDN"].includes(String(ct).toUpperCase())){OFCAT=String(ct).toUpperCase();$("ofe-cat").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===OFCAT))}
+  $("ofe-info").textContent=nom?"Producto encontrado"+(k&&k.precio?` · precio normal C$${dinero(k.precio)}`:""):"Código no encontrado: escribe el nombre y los precios."};
+$("ofe-ok").onclick=async()=>{const err=$("ofe-err");err.textContent="";
+  const o={id:OF.edit?OF.edit.id:"",codigo:normCod($("ofe-cod").value),producto:$("ofe-nom").value.trim(),categoria:OFCAT,grupo:$("ofe-gru").value.trim(),
+    antes:Number($("ofe-antes").value),ahora:Number($("ofe-ahora").value),hasta:$("ofe-hasta").value,nota:$("ofe-nota").value.trim()};
+  if(o.producto.length<2)return err.textContent="Escribe el nombre del producto.";
+  if(!(o.antes>0)||!(o.ahora>0))return err.textContent="Escribe el precio de antes y el de oferta.";
+  if(o.ahora>=o.antes)return err.textContent="El precio de oferta debe ser menor que el de antes.";
+  if(!o.hasta)return err.textContent="Elige hasta qué fecha es la oferta.";
+  const b=$("ofe-ok");b.disabled=true;b.textContent="Guardando…";
+  try{const j=await post({accion:"etq_oferta_guardar",display:SES.display,token:SES.token,oferta:o});OF.lista=j.ofertas||[];OF.hoy=j.hoy||OF.hoy;ultHasta=o.hasta;
+    cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast(OF.edit?"Oferta actualizada":"Oferta agregada")}
+  catch(e){if(e.sesion){cerrar("p-ofed");cerrar("p-of");return salir(e.message)}err.textContent=e.message}
+  finally{b.disabled=false;b.textContent="Guardar oferta"}};
+$("ofe-del").onclick=async()=>{const b=$("ofe-del");if(!OF.edit)return;
+  if(!b.dataset.ok){b.dataset.ok="1";b.textContent="Toca otra vez para eliminar";setTimeout(()=>{b.dataset.ok="";b.textContent="Eliminar oferta"},3000);return}
+  b.disabled=true;
+  try{const j=await post({accion:"etq_oferta_borrar",display:SES.display,token:SES.token,id:OF.edit.id});OF.lista=j.ofertas||[];cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast("Oferta eliminada")}
+  catch(e){if(e.sesion){cerrar("p-ofed");cerrar("p-of");return salir(e.message)}$("ofe-err").textContent=e.message}
+  finally{b.disabled=false}};
 
 /* ---------- recordatorios en Google Calendar ---------- */
 function pintarCal(){const c=S.calendario||{activo:false};
