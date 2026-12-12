@@ -194,6 +194,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .of-tag{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--oro);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:99px}
 .of-ahora b{white-space:nowrap}.of-ahora .xq{margin-right:.25em}.of-pre.cant .of-ahora b{font-size:clamp(1.35rem,6.6vw,1.85rem)}.of-pre.cant{gap:6px 12px}.of-pre.cant .of-pct{padding:7px 10px}
 .of-comb{color:var(--oro);font-size:.86rem;margin-top:4px;font-weight:600}
+input.auto{background:var(--green-soft)!important;color:var(--green);font-weight:700;border-color:transparent!important}
 .of-prev{background:var(--green-soft);color:var(--green);border-radius:12px;padding:12px 14px;font-weight:700}
 .adm-fil{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-top:-4px}
 .adm-fil select{padding:9px 10px;font-size:.88rem;font-weight:600}
@@ -229,7 +230,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 22</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 23</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -360,7 +361,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 22</div>
+    <div class="m-ver">Escáner en vivo · Versión 23</div>
   </nav>
 </div>
 
@@ -428,7 +429,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <label class="f">Grupo (pestaña)<input id="ofe-gru" list="ofe-grupos" maxlength="40" placeholder="Ej. Cervezas Artesanales"></label>
     </div>
     <datalist id="ofe-grupos"></datalist>
-    <div class="f">Tipo de oferta<div class="seg ancho" id="ofe-tipo"><button type="button" data-v="1" aria-pressed="true">Precio rebajado</button><button type="button" data-v="n" aria-pressed="false">Por cantidad (2 x C$…)</button></div></div>
+    <div class="f">Tipo de oferta<div class="seg ancho" id="ofe-tipo"><button type="button" data-v="1" aria-pressed="true">Precio rebajado</button><button type="button" data-v="n" aria-pressed="false">Por cantidad</button></div></div>
     <div class="row2" id="ofe-cant-box" hidden>
       <label class="f"><span>Llevando (unidades) <span class="req">*</span></span><input id="ofe-cant" type="number" inputmode="numeric" step="1" min="2" max="99" value="2"></label>
       <label class="f">Promoción<input id="ofe-promo" list="ofe-promos" maxlength="40" placeholder="Ej. Cervezas CCN"></label>
@@ -438,6 +439,10 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="row2">
       <label class="f"><span id="ofe-antes-l">Antes C$ <span class="req">*</span></span><input id="ofe-antes" type="number" inputmode="decimal" step="0.01" min="0"></label>
       <label class="f"><span id="ofe-ahora-l">Ahora C$ <span class="req">*</span></span><input id="ofe-ahora" type="number" inputmode="decimal" step="0.01" min="0"></label>
+    </div>
+    <div class="row2">
+      <label class="f">Ahorro C$ (automático)<input id="ofe-ahorro" readonly tabindex="-1" placeholder="—" class="auto"></label>
+      <label class="f">Descuento (automático)<input id="ofe-pctv" readonly tabindex="-1" placeholder="—" class="auto"></label>
     </div>
     <div class="of-prev" id="ofe-prev" hidden></div>
     <label class="f"><span>Hasta <span class="req">*</span></span><input id="ofe-hasta" type="date"></label>
@@ -1186,8 +1191,11 @@ async function catalogoPrecios(){if(OF.cat)return OF.cat;try{const j=await post(
 function nombreOf(k){return k?(k.np||tituloOf(k.pres||k.p||"")):""}
 function tituloOf(t){t=String(t||"").trim();if(!t||t!==t.toUpperCase())return t;return t.toLowerCase().replace(/(^|\s)([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(\d+)\s?(Ml|Gr|G|L|Oz)\b/g,(m,n,u)=>n+u.toLowerCase())}
 function cantOf(){return OF.tipo==="n"?Math.max(2,Math.floor(Number($("ofe-cant").value)||2)):1}
-function previewOf(){const a=Number($("ofe-antes").value),b=Number($("ofe-ahora").value),el=$("ofe-prev"),n=cantOf();
-  if(a>0&&b>0&&b<a){el.hidden=false;el.textContent=(n>1?`${n} x C$${dinero(b)} · `:"")+`-${Math.round((1-b/a)*100)}% · Ahorro C$${dinero(a-b)}`}else el.hidden=true}
+// el ahorro y el % se calculan solos con el precio de antes y el de oferta
+function previewOf(){const a=Number($("ofe-antes").value),b=Number($("ofe-ahora").value),el=$("ofe-prev"),n=cantOf(),ok=a>0&&b>0&&b<a;
+  $("ofe-ahorro").value=ok?dinero(a-b):"";$("ofe-pctv").value=ok?`-${Math.round((1-b/a)*100)}%`:"";
+  $("ofe-ahorro").placeholder=a>0&&b>0&&b>=a?"La oferta debe ser menor":"—";
+  if(ok&&n>1){el.hidden=false;el.textContent=`Se verá así: ${n} x C$${dinero(b)}`}else el.hidden=true}
 // Por cantidad: "Antes" = precio normal de las N unidades (ej. 2 × C$86.00 = C$172.00)
 function ponerTipo(t){OF.tipo=t;$("ofe-tipo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===t));
   $("ofe-cant-box").hidden=$("ofe-cant-info").hidden=t!=="n";etiquetasPrecioOf()}
