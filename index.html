@@ -194,6 +194,27 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .of-tag{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--oro);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:99px}
 .of-ahora b{white-space:nowrap}.of-ahora .xq{margin-right:.25em}.of-pre.cant .of-ahora b{font-size:clamp(1.35rem,6.6vw,1.85rem)}.of-pre.cant{gap:6px 12px}.of-pre.cant .of-pct{padding:7px 10px}
 .of-comb{color:var(--oro);font-size:.86rem;margin-top:4px;font-weight:600}
+.pl-cab{display:flex;align-items:center;gap:6px}
+.pl-mes{position:sticky;top:0;z-index:2;background:var(--bg);font-family:var(--f-display);font-size:1.55rem;font-weight:700;text-transform:lowercase;padding:14px max(18px,env(safe-area-inset-left,0px)) 6px}
+.pl-dia{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:8px max(14px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));cursor:pointer;min-height:76px}
+.pl-fe{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;color:var(--muted);align-self:start}
+.pl-fe small{font-size:.86rem}.pl-fe b{font-size:1.2rem;color:var(--fg)}
+.pl-dia.hoy .pl-fe{background:var(--accent);color:var(--accent-fg)}.pl-dia.hoy .pl-fe b{color:var(--accent-fg)}
+.pl-dia.pasado{opacity:.6}
+.pl-items{display:flex;flex-direction:column;gap:6px;align-self:center;min-width:0}
+.pl-nada b{display:block;font-weight:500;font-size:1.02rem;color:var(--muted)}.pl-nada small{color:var(--muted);opacity:.8}
+.pl-it{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:12px;padding:9px 11px;cursor:pointer}
+.pl-it .tx{flex:1;min-width:0}.pl-it .tx b{display:block;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.pl-it .tx small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.pl-it.ret{--c:var(--red)}.pl-it.of{--c:var(--oro)}.pl-it.ta{--c:var(--accent)}
+.pl-it.hecha .tx b{text-decoration:line-through;color:var(--muted)}
+.pl-chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);background:transparent;flex:none;display:grid;place-items:center;cursor:pointer;color:var(--accent-fg);font-weight:700;padding:0}
+.pl-it.hecha .pl-chk{background:var(--accent)}
+.pl-det{margin:6px 0 0;padding-left:16px;font-size:.84rem;color:var(--fg)}.pl-det li{margin:2px 0}
+.pl-tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em}
+.pl-fil{padding:10px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;gap:8px}
+.pl-fil select{flex:1}
+.pl-mas{margin:10px auto 30px;display:block}#pl-lista{padding-bottom:90px}
+.pl-fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:20px;border:0;background:var(--accent);color:var(--accent-fg);font-size:2rem;line-height:1;box-shadow:0 6px 18px rgb(0 0 0 / .25);cursor:pointer;z-index:3}
 input.auto{background:var(--green-soft)!important;color:var(--green);font-weight:700;border-color:transparent!important}
 .of-prev{background:var(--green-soft);color:var(--green);border-radius:12px;padding:12px 14px;font-weight:700}
 .adm-fil{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;margin-top:-4px}
@@ -230,7 +251,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 23</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 24</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -340,6 +361,10 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><path d="M8 9h.01M15 11l-4 4M11 11h.01M15 15h.01" stroke-linecap="round"/></svg>
       <span>Ofertas<small id="m-of-sub">Precios en promoción</small></span>
     </button>
+    <button class="m-op" id="m-plan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4" stroke-linecap="round"/></svg>
+      <span>Planificador<small id="m-plan-sub">Retiros, ofertas y tareas por día</small></span>
+    </button>
     <a class="m-op" id="m-etq" href="etiquetas.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>
       <span>Crear etiquetas de precio<small>Escanear e imprimir 6 × 3 cm</small></span>
@@ -361,7 +386,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 23</div>
+    <div class="m-ver">Escáner en vivo · Versión 24</div>
   </nav>
 </div>
 
@@ -466,6 +491,39 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <p>1. Abre tu Gmail: te llegó un correo para <b>agregar el calendario</b> "Retiros · <span id="cal-nom"></span>". Toca el enlace.</p>
       <p>2. En la app <b>Google Calendar</b>: ☰ → Configuración → <b>Retiros · <span id="cal-nom2"></span></b> → Notificaciones predeterminadas → <b>A la hora del evento</b>.</p>
     </div>
+  </div></div>
+</section>
+
+<!-- Planificador -->
+<section class="pant" id="p-plan" hidden aria-labelledby="p-plan-t">
+  <div class="pant-h pl-cab"><b id="p-plan-t">Planificador</b>
+    <button class="ico" id="pl-act" type="button" aria-label="Actualizar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>
+    <button class="btn" id="pl-x" type="button">Cerrar</button></div>
+  <div class="pant-b" id="pl-scroll">
+    <div class="pl-fil" id="pl-fil" hidden><select id="pl-disp" aria-label="Display"></select></div>
+    <div id="pl-lista"><div class="cargando">Cargando…</div></div>
+    <button class="btn pl-mas" id="pl-mas" type="button" hidden>Ver 30 días más</button>
+  </div>
+  <button class="pl-fab" id="pl-nueva" type="button" aria-label="Nueva tarea">+</button>
+</section>
+
+<!-- Tarea -->
+<section class="pant" id="p-tarea" hidden aria-labelledby="p-tarea-t">
+  <div class="pant-h"><b id="p-tarea-t">Nueva tarea</b><button class="btn" id="ta-x" type="button">Cancelar</button></div>
+  <div class="pant-b"><div class="in gut">
+    <label class="f"><span>Tarea <span class="req">*</span></span><input id="ta-tit" maxlength="120" placeholder="Ej. Visitar PDV y revisar fechas"></label>
+    <div class="row2">
+      <label class="f"><span>Fecha <span class="req">*</span></span><input id="ta-fecha" type="date"></label>
+      <label class="f">Hora (opcional)<input id="ta-hora" type="time"></label>
+    </div>
+    <label class="f" id="ta-para-box" hidden>Para (display)<select id="ta-para"></select></label>
+    <label class="f">PDV (opcional)<select id="ta-pdv"></select></label>
+    <label class="f">Nota (opcional)<input id="ta-nota" maxlength="300" placeholder="Ej. Llevar etiquetas de oferta"></label>
+    <p class="mini" id="ta-info" hidden></p>
+    <div id="ta-err" class="err"></div>
+    <button class="btn pri big" id="ta-ok" type="button">Guardar tarea</button>
+    <button class="btn big" id="ta-hecha" type="button" hidden>Marcar como hecha</button>
+    <button class="btn big" id="ta-del" type="button" hidden style="color:var(--red)">Eliminar tarea</button>
   </div></div>
 </section>
 
@@ -1121,7 +1179,8 @@ function cargar(d){S.cat=d.catalogo||S.cat;S.regs=d.registros||[];S.codigos=d.co
     if(!d){d={nombre:S.ctx.display,pdvs:[]};S.cat.displays.push(d)}          // display recién agregado: se mantiene
     d.pdvs=(d.pdvs||[]).filter(Boolean);if(S.ctx.pdv&&!d.pdvs.includes(S.ctx.pdv))d.pdvs.push(S.ctx.pdv)}}
 async function refrescar(aviso){if(!SES){if(aviso)abrirEntrar();return}$("btn-act").disabled=true;
-  try{cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado");cargarOfertas(!$("p-of").hidden)}
+  try{cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado");cargarOfertas(!$("p-of").hidden);
+    cargarTareas().then(()=>{if(!$("p-plan").hidden)pintarPlan()}).catch(()=>{})}
   catch(e){if(e.sesion){salir(e.message);return}if(aviso)toast("No se pudo actualizar. Revisa tu conexión.");else $("lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e&&e.message||"Revisa tu conexión y recarga.")}</div>`}
   finally{$("btn-act").disabled=false}}
 $("btn-act").onclick=()=>refrescar(true);
@@ -1255,6 +1314,101 @@ $("ofe-del").onclick=async()=>{const b=$("ofe-del");if(!OF.edit)return;
   b.disabled=true;
   try{const j=await post({accion:"etq_oferta_borrar",display:SES.display,token:SES.token,id:OF.edit.id});OF.lista=j.ofertas||[];cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast("Oferta eliminada")}
   catch(e){if(e.sesion){cerrar("p-ofed");cerrar("p-of");return salir(e.message)}$("ofe-err").textContent=e.message}
+  finally{b.disabled=false}};
+
+/* ---------- Planificador: retiros, ofertas que terminan y tareas ---------- */
+const PL={tareas:[],cargada:false,dias:30,disp:"",abiertos:new Set(),edit:null};
+const DSEM=["dom","lun","mar","mié","jue","vie","sáb"],MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function isoMas(n){const d=hoy();d.setDate(d.getDate()+n);return iso(d)}
+async function cargarTareas(){if(!SES)return;
+  const j=await post({accion:"etq_tareas",display:SES.display,token:SES.token});PL.tareas=j.tareas||[];PL.cargada=true;subPlan()}
+function subPlan(){const h=iso(hoy()),n=PL.tareas.filter(t=>!t.hecha&&t.fecha===h&&(!esAdmin()||t.para===SES.display)).length;
+  $("m-plan-sub").textContent=n?`Hoy: ${n} ${n===1?"tarea pendiente":"tareas pendientes"}`:"Retiros, ofertas y tareas por día"}
+function plDisp(x){return !PL.disp||x===PL.disp}
+function plDatos(){const h=iso(hoy()),M={};const add=(f,it)=>(M[f]=M[f]||[]).push(it);
+  // productos a retirar (los atrasados se muestran hoy)
+  const ret={};S.regs.filter(r=>r.estado!=="atendido"&&r.fecha&&plDisp(r.display)&&(esAdmin()||r.display===SES.display)).forEach(r=>{
+    let f=fechaRetiro(r);const atr=f<h;if(atr)f=h;const k=f+"|"+r.display+"|"+r.pdv;(ret[k]=ret[k]||{f,disp:r.display,pdv:r.pdv,regs:[],atr:0}).regs.push(r);if(atr)ret[k].atr++});
+  Object.values(ret).forEach(g=>add(g.f,{tipo:"ret",...g}));
+  // ofertas que terminan ese día
+  OF.lista.filter(o=>!o.vencida&&o.hasta&&o.hasta>=h).forEach(o=>add(o.hasta,{tipo:"of",o}));
+  // tareas
+  PL.tareas.filter(t=>plDisp(t.para)).forEach(t=>add(t.fecha,{tipo:"ta",t}));
+  return M}
+function plItem(it,dia){
+  if(it.tipo==="ret"){const k="r|"+dia+"|"+it.disp+"|"+it.pdv,ab=PL.abiertos.has(k),n=it.regs.length;
+    return `<div class="pl-it ret" data-k="${esc(k)}"><div class="tx"><span class="pl-tag">Retirar${it.atr?" · "+it.atr+" atrasado"+(it.atr>1?"s":""):""}</span>
+      <b>${esc(it.pdv||"Sin PDV")}</b><small>${n} ${n===1?"producto":"productos"}${esAdmin()&&!PL.disp?" · "+esc(it.disp):""} · ${ab?"toca para ocultar":"toca para ver"}</small>
+      ${ab?`<ul class="pl-det">${it.regs.map(r=>`<li>${esc(r.presentacion||r.producto)} · ${esc(r.cantidad)} und · vence ${fCorta(r.fecha)}</li>`).join("")}</ul>`:""}</div></div>`}
+  if(it.tipo==="of"){const o=it.o,n=Number(o.cantidad)||1;
+    return `<div class="pl-it of" data-of="${esc(o.id)}"><div class="tx"><span class="pl-tag">Termina oferta</span><b>${esc(o.producto)}</b>
+      <small>${n>1?n+" x ":""}C$${dinero(o.ahora)} · antes C$${dinero(o.antes)}${o.promo?" · "+esc(o.promo):""}</small></div></div>`}
+  const t=it.t,ex=[t.hora&&t.hora,t.pdv,esAdmin()&&t.para!==SES.display?"para "+t.para:"",t.por!==t.para?"asignada por "+t.por:"",t.nota].filter(Boolean);
+  return `<div class="pl-it ta ${t.hecha?"hecha":""}" data-ta="${esc(t.id)}"><button class="pl-chk" type="button" data-chk="${esc(t.id)}" aria-label="${t.hecha?"Marcar pendiente":"Marcar hecha"}">${t.hecha?"✓":""}</button>
+    <div class="tx"><b>${esc(t.titulo)}</b>${ex.length?`<small>${ex.map(esc).join(" · ")}</small>`:""}</div></div>`}
+function pintarPlan(){
+  const adm=esAdmin();$("pl-fil").hidden=!adm;
+  if(adm){const ds=[...new Set([...S.cat.displays.map(d=>d.nombre),...PL.tareas.map(t=>t.para),...S.regs.map(r=>r.display)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+    if(PL.disp&&!ds.includes(PL.disp))PL.disp="";
+    $("pl-disp").innerHTML=`<option value="">Todos los displays</option>`+ds.map(d=>`<option value="${esc(d)}" ${d===PL.disp?"selected":""}>${esc(d)}</option>`).join("")}
+  const M=plDatos(),h=iso(hoy()),orden={ret:0,of:1,ta:2};let html="",mes=-1;
+  for(let i=-3;i<PL.dias;i++){const d=hoy();d.setDate(d.getDate()+i);const f=iso(d);
+    if(d.getMonth()!==mes){mes=d.getMonth();html+=`<div class="pl-mes">${MESL[mes]}${d.getFullYear()!==hoy().getFullYear()?" "+d.getFullYear():""}</div>`}
+    const its=(M[f]||[]).sort((a,b)=>orden[a.tipo]-orden[b.tipo]||String(a.t&&a.t.hora||"").localeCompare(String(b.t&&b.t.hora||"")));
+    html+=`<div class="pl-dia ${f===h?"hoy":""} ${f<h?"pasado":""}" data-f="${f}" ${f===h?'id="pl-hoy"':""}><div class="pl-fe"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b></div>
+      <div class="pl-items">${its.length?its.map(x=>plItem(x,f)).join(""):`<div class="pl-nada"><b>No hay nada planeado</b><small>Tocar para crear</small></div>`}</div></div>`}
+  $("pl-lista").innerHTML=html;$("pl-mas").hidden=PL.dias>=180}
+async function abrirPlan(){if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}
+  const prim=!PL.cargada;if(prim)$("pl-lista").innerHTML=`<div class="cargando">Cargando…</div>`;else pintarPlan();
+  abrir("p-plan");if(!prim)return;await actualizarPlan(false);const el=$("pl-hoy");if(el)el.scrollIntoView({block:"start"})}
+async function actualizarPlan(aviso){
+  try{await Promise.all([cargarTareas(),OF.cargada?Promise.resolve():cargarOfertas(false)]);pintarPlan();if(aviso)toast("Actualizado")}
+  catch(e){if(e.sesion){cerrar("p-plan");return salir(e.message)}$("pl-lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e.message)}</div>`}}
+$("m-plan").onclick=()=>{cerrarMenu();abrirPlan()};
+$("pl-x").onclick=()=>cerrar("p-plan");
+$("pl-act").onclick=async()=>{const b=$("pl-act");b.disabled=true;OF.cargada=false;try{await refrescar(false);await actualizarPlan(true)}finally{b.disabled=false}};
+$("pl-mas").onclick=()=>{PL.dias+=30;pintarPlan()};
+$("pl-disp").onchange=()=>{PL.disp=$("pl-disp").value;pintarPlan()};
+$("pl-nueva").onclick=()=>abrirTarea(null,iso(hoy()));
+$("pl-lista").onclick=async e=>{
+  const chk=e.target.closest("[data-chk]");if(chk){e.stopPropagation();return marcarTarea(chk.dataset.chk)}
+  const ta=e.target.closest("[data-ta]");if(ta)return abrirTarea(PL.tareas.find(t=>t.id===ta.dataset.ta));
+  const r=e.target.closest(".pl-it.ret");if(r){const k=r.dataset.k;PL.abiertos.has(k)?PL.abiertos.delete(k):PL.abiertos.add(k);return pintarPlan()}
+  const of=e.target.closest("[data-of]");if(of){OF.grupo="";abrir("p-of");pintarOfertas();return}
+  const dia=e.target.closest(".pl-dia");if(dia)abrirTarea(null,dia.dataset.f)};
+async function marcarTarea(id){const t=PL.tareas.find(x=>x.id===id);if(!t)return;t.hecha=!t.hecha;pintarPlan();
+  try{const j=await post({accion:"etq_tarea_estado",display:SES.display,token:SES.token,id,hecha:t.hecha});PL.tareas=j.tareas||[];subPlan();pintarPlan();if(t.hecha)toast("Tarea hecha")}
+  catch(e){t.hecha=!t.hecha;pintarPlan();if(e.sesion){cerrar("p-plan");return salir(e.message)}toast(e.message)}}
+function pdvsDe(d){const x=S.cat.displays.find(z=>z.nombre===d);return x?x.pdvs||[]:[]}
+function llenarPdvTarea(sel){const para=esAdmin()?$("ta-para").value:SES.display,ps=pdvsDe(para);
+  $("ta-pdv").innerHTML=`<option value="">— Sin PDV —</option>`+[...new Set([...ps,sel].filter(Boolean))].map(p=>`<option value="${esc(p)}" ${p===sel?"selected":""}>${esc(p)}</option>`).join("")}
+function abrirTarea(t,fecha){PL.edit=t||null;const adm=esAdmin(),edit=!t||t.puedeEditar;
+  $("p-tarea-t").textContent=t?(edit?"Editar tarea":"Tarea asignada"):"Nueva tarea";$("ta-err").textContent="";
+  $("ta-tit").value=t?t.titulo:"";$("ta-fecha").value=t?t.fecha:fecha;$("ta-hora").value=t?t.hora:"";$("ta-nota").value=t?t.nota:"";
+  $("ta-para-box").hidden=!adm;
+  if(adm){const ds=[...new Set([SES.display,...S.cat.displays.map(d=>d.nombre)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+    const sel=t?t.para:(PL.disp||SES.display);$("ta-para").innerHTML=ds.map(d=>`<option value="${esc(d)}" ${d===sel?"selected":""}>${esc(d)}${d===SES.display?" (yo)":""}</option>`).join("")}
+  llenarPdvTarea(t?t.pdv:(S.ctx.pdv&&!adm?S.ctx.pdv:""));
+  ["ta-tit","ta-fecha","ta-hora","ta-nota","ta-pdv","ta-para"].forEach(id=>$(id).disabled=!edit);
+  $("ta-ok").hidden=!edit;$("ta-del").hidden=!t||!edit;$("ta-del").dataset.ok="";$("ta-del").textContent="Eliminar tarea";
+  $("ta-hecha").hidden=!t;if(t)$("ta-hecha").textContent=t.hecha?"Marcar como pendiente":"Marcar como hecha";
+  $("ta-info").hidden=edit;$("ta-info").textContent=t&&!edit?`Te la asignó ${t.por}. Solo puedes marcarla como hecha.`:"";
+  abrir("p-tarea");if(!t)setTimeout(()=>$("ta-tit").focus(),200)}
+$("ta-para").onchange=()=>llenarPdvTarea("");
+$("ta-x").onclick=()=>cerrar("p-tarea");
+$("ta-hecha").onclick=async()=>{const t=PL.edit;if(!t)return;cerrar("p-tarea");marcarTarea(t.id)};
+$("ta-ok").onclick=async()=>{const err=$("ta-err");err.textContent="";
+  const t={id:PL.edit?PL.edit.id:"",titulo:$("ta-tit").value.trim(),fecha:$("ta-fecha").value,hora:$("ta-hora").value,pdv:$("ta-pdv").value,nota:$("ta-nota").value.trim(),para:esAdmin()?$("ta-para").value:""};
+  if(t.titulo.length<2)return err.textContent="Escribe la tarea.";if(!t.fecha)return err.textContent="Elige la fecha.";
+  const b=$("ta-ok");b.disabled=true;b.textContent="Guardando…";
+  try{const j=await post({accion:"etq_tarea_guardar",display:SES.display,token:SES.token,tarea:t});PL.tareas=j.tareas||[];PL.cargada=true;subPlan();cerrar("p-tarea");pintarPlan();toast(PL.edit?"Tarea actualizada":"Tarea agregada")}
+  catch(e){if(e.sesion){cerrar("p-tarea");cerrar("p-plan");return salir(e.message)}err.textContent=e.message}
+  finally{b.disabled=false;b.textContent="Guardar tarea"}};
+$("ta-del").onclick=async()=>{const b=$("ta-del");if(!PL.edit)return;
+  if(!b.dataset.ok){b.dataset.ok="1";b.textContent="Toca otra vez para eliminar";setTimeout(()=>{b.dataset.ok="";b.textContent="Eliminar tarea"},3000);return}
+  b.disabled=true;
+  try{const j=await post({accion:"etq_tarea_borrar",display:SES.display,token:SES.token,id:PL.edit.id});PL.tareas=j.tareas||[];subPlan();cerrar("p-tarea");pintarPlan();toast("Tarea eliminada")}
+  catch(e){if(e.sesion){cerrar("p-tarea");cerrar("p-plan");return salir(e.message)}$("ta-err").textContent=e.message}
   finally{b.disabled=false}};
 
 /* ---------- recordatorios en Google Calendar ---------- */
