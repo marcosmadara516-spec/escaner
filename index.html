@@ -229,6 +229,32 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .pr-of b{color:var(--oro);font-size:1.5rem;font-family:var(--f-display)}
 .acc-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .acc-row .tx{flex:1;min-width:0}.acc-row small{display:block;color:var(--muted);font-size:.78rem}
+.pl-sem{background:var(--surface);border-bottom:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) 10px}
+.pl-sem-h{display:flex;align-items:center;gap:4px}
+.pl-sem-h b{flex:1;text-align:center;font-size:.95rem}
+.pl-sem-h button{width:40px;height:36px;border:0;background:transparent;border-radius:10px;font-size:1.4rem;line-height:1;color:var(--fg);cursor:pointer}
+.pl-sem-h button:disabled{opacity:.25;cursor:default}
+.pl-sem-d{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px}
+.pl-sd{border:0;background:transparent;border-radius:14px;padding:6px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--fg)}
+.pl-sd small{font-size:.72rem;color:var(--muted);text-transform:capitalize}
+.pl-sd b{font-size:1.08rem;width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.pl-sd.hoy b{background:var(--accent);color:var(--accent-fg)}
+.pl-sd[aria-pressed="true"]{background:var(--accent-soft)}
+.pl-sd.pas{opacity:.55}
+.pl-pts{display:flex;gap:3px;height:7px}
+.pl-pts i{width:7px;height:7px;border-radius:50%}
+.pl-pts .r{background:var(--red)}.pl-pts .o{background:var(--oro)}.pl-pts .t{background:var(--accent)}
+.pl-ley{display:flex;justify-content:center;gap:12px;margin-top:6px;font-size:.72rem;color:var(--muted)}
+.pl-ley span{display:flex;align-items:center;gap:4px}.pl-ley i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.pl-dia.sel{background:var(--accent-soft)}
+.pl-fotos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pl-fotos .ft{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-weight:700;color:var(--muted);flex:none}
+.pl-fotos .ft img{width:100%;height:100%;object-fit:contain}
+.pl-fotos .mas{background:var(--surface-2);font-size:.8rem}
+.pl-det2{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pl-det2 .p{display:flex;gap:8px;align-items:center;font-size:.84rem}
+.pl-det2 .ft{width:36px;height:36px;border-radius:7px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-weight:700;color:var(--muted);flex:none}
+.pl-det2 .ft img{width:100%;height:100%;object-fit:contain}
 .pl-cab{display:flex;align-items:center;gap:6px}
 .pl-mes{position:sticky;top:0;z-index:2;background:var(--bg);font-family:var(--f-display);font-size:1.55rem;font-weight:700;text-transform:lowercase;padding:14px max(18px,env(safe-area-inset-left,0px)) 6px}
 .pl-dia{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:8px max(14px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));cursor:pointer;min-height:76px}
@@ -287,7 +313,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 26</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 27</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -434,7 +460,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 26</div>
+    <div class="m-ver">Escáner en vivo · Versión 27</div>
   </nav>
 </div>
 
@@ -601,6 +627,11 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
   <div class="pant-h pl-cab"><b id="p-plan-t">Planificador</b>
     <button class="ico" id="pl-act" type="button" aria-label="Actualizar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>
     <button class="btn" id="pl-x" type="button">Cerrar</button></div>
+  <div class="pl-sem" id="pl-sem">
+    <div class="pl-sem-h"><button type="button" id="pl-ant" aria-label="Semana anterior">‹</button><b id="pl-sem-t"></b><button type="button" id="pl-sig" aria-label="Semana siguiente">›</button></div>
+    <div class="pl-sem-d" id="pl-sem-d"></div>
+    <div class="pl-ley"><span><i style="background:var(--red)"></i>Retiros</span><span><i style="background:var(--oro)"></i>Ofertas</span><span><i style="background:var(--accent)"></i>Tareas</span></div>
+  </div>
   <div class="pant-b" id="pl-scroll">
     <div class="pl-fil" id="pl-fil" hidden><select id="pl-disp" aria-label="Display"></select></div>
     <div id="pl-lista"><div class="cargando">Cargando…</div></div>
@@ -1590,29 +1621,58 @@ function plDatos(){const h=iso(hoy()),M={};const add=(f,it)=>(M[f]=M[f]||[]).pus
 function plItem(it,dia){
   if(it.tipo==="ret"){const k="r|"+dia+"|"+it.disp+"|"+it.pdv,ab=PL.abiertos.has(k),n=it.regs.length;
     return `<div class="pl-it ret" data-k="${esc(k)}"><div class="tx"><span class="pl-tag">Retirar${it.atr?" · "+it.atr+" atrasado"+(it.atr>1?"s":""):""}</span>
-      <b>${esc(it.pdv||"Sin PDV")}</b><small>${n} ${n===1?"producto":"productos"}${esAdmin()&&!PL.disp?" · "+esc(it.disp):""} · ${ab?"toca para ocultar":"toca para ver"}</small>
-      ${ab?`<ul class="pl-det">${it.regs.map(r=>`<li>${esc(r.presentacion||r.producto)} · ${esc(r.cantidad)} und · vence ${fCorta(r.fecha)}</li>`).join("")}</ul>`:""}</div></div>`}
+      <b>${esc(it.pdv||"Sin PDV")}</b><small>${n} ${n===1?"producto":"productos"} · ${it.regs.reduce((t,r)=>t+(Number(r.cantidad)||0),0)} und${esAdmin()&&!PL.disp?" · "+esc(it.disp):""} · ${ab?"toca para ocultar":"toca para ver la lista"}</small>
+      ${ab?`<div class="pl-det2">${it.regs.map(r=>`<div class="p">${ftPl(r)}<span><b style="font-size:.86rem;display:inline">${esc(r.presentacion||r.producto)}</b><br><span class="mini">${esc(r.cantidad)} und · vence ${fCorta(r.fecha)}</span></span></div>`).join("")}</div>`
+        :`<div class="pl-fotos">${it.regs.slice(0,n>6?5:6).map(ftPl).join("")}${n>6?`<div class="ft mas">+${n-5}</div>`:""}</div>`}</div></div>`}
   if(it.tipo==="of"){const o=it.o,n=Number(o.cantidad)||1;
     return `<div class="pl-it of" data-of="${esc(o.id)}"><div class="tx"><span class="pl-tag">Termina oferta</span><b>${esc(o.producto)}</b>
       <small>${n>1?n+" x ":""}C$${dinero(o.ahora)} · antes C$${dinero(o.antes)}${o.promo?" · "+esc(o.promo):""}</small></div></div>`}
   const t=it.t,ex=[t.hora&&t.hora,t.pdv,esAdmin()&&t.para!==SES.display?"para "+t.para:"",t.por!==t.para?"asignada por "+t.por:"",t.nota].filter(Boolean);
   return `<div class="pl-it ta ${t.hecha?"hecha":""}" data-ta="${esc(t.id)}"><button class="pl-chk" type="button" data-chk="${esc(t.id)}" aria-label="${t.hecha?"Marcar pendiente":"Marcar hecha"}">${t.hecha?"✓":""}</button>
     <div class="tx"><b>${esc(t.titulo)}</b>${ex.length?`<small>${ex.map(esc).join(" · ")}</small>`:""}</div></div>`}
+function ftPl(r){const f=fotoDe(r);return `<div class="ft" title="${esc(r.presentacion||r.producto)}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(String(r.producto||"?").slice(0,1))}</div>`}
+// tira de la semana: lunes a domingo, con puntos de colores
+function lunesDe(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function plInicio(){return lunesDe(hoy())}
+function pintarSemana(M){M=M||PL.M||{};const ini=plInicio();ini.setDate(ini.getDate()+7*(PL.sem||0));const h=iso(hoy());
+  const fin=new Date(ini);fin.setDate(fin.getDate()+6);
+  $("pl-sem-t").textContent=ini.getMonth()===fin.getMonth()?`${ini.getDate()} – ${fin.getDate()} de ${MESL[fin.getMonth()]}`:`${ini.getDate()} ${MESL[ini.getMonth()].slice(0,3)} – ${fin.getDate()} ${MESL[fin.getMonth()].slice(0,3)}`;
+  let html="";for(let i=0;i<7;i++){const d=new Date(ini);d.setDate(d.getDate()+i);const f=iso(d),its=M[f]||[];
+    const r=its.some(x=>x.tipo==="ret"),o=its.some(x=>x.tipo==="of"),t=its.some(x=>x.tipo==="ta"&&!x.t.hecha);
+    html+=`<button type="button" class="pl-sd ${f===h?"hoy":""} ${f<h?"pas":""}" data-f="${f}" aria-pressed="${PL.sel===f}"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b>
+      <span class="pl-pts">${r?'<i class="r"></i>':""}${o?'<i class="o"></i>':""}${t?'<i class="t"></i>':""}</span></button>`}
+  $("pl-sem-d").innerHTML=html;$("pl-ant").disabled=(PL.sem||0)<=0;$("pl-sig").disabled=(PL.sem||0)>=25}
+function irADia(f,suave){PL.sel=f;const ini=plInicio(),[y,m,d]=f.split("-").map(Number);
+  PL.sem=Math.max(0,Math.floor((new Date(y,m-1,d)-ini)/(7*864e5)));
+  const falta=Math.round((new Date(y,m-1,d)-hoy())/864e5)+1;if(falta>PL.dias){PL.dias=Math.ceil(falta/30)*30;pintarPlan()}else pintarSemana();
+  document.querySelectorAll("#pl-lista .pl-dia.sel").forEach(x=>x.classList.remove("sel"));
+  const el=document.querySelector(`#pl-lista .pl-dia[data-f="${f}"]`);if(el){el.classList.add("sel");PL.saltando=Date.now();
+    const sc=$("pl-scroll"),mes=document.querySelector("#pl-lista .pl-mes");sc.scrollTo({top:el.offsetTop-sc.offsetTop-(mes?mes.offsetHeight:0),behavior:suave?"smooth":"auto"})}}
+$("pl-sem-d").onclick=e=>{const b=e.target.closest(".pl-sd");if(b)irADia(b.dataset.f,true)};
+$("pl-ant").onclick=()=>{PL.sem=Math.max(0,(PL.sem||0)-1);const d=plInicio();d.setDate(d.getDate()+7*PL.sem);irADia(PL.sem===0?iso(hoy()):iso(d),true)};
+$("pl-sig").onclick=()=>{PL.sem=(PL.sem||0)+1;const d=plInicio();d.setDate(d.getDate()+7*PL.sem);irADia(iso(d),true)};
+// al desplazar la lista, la semana de arriba sigue al día visible
+$("pl-scroll").addEventListener("scroll",()=>{if(Date.now()-(PL.saltando||0)<700)return;clearTimeout(PL.st);PL.st=setTimeout(()=>{
+  const sc=$("pl-scroll"),top=sc.scrollTop+sc.offsetTop+60;let f="";
+  for(const el of document.querySelectorAll("#pl-lista .pl-dia")){if(el.offsetTop+el.offsetHeight>top){f=el.dataset.f;break}}
+  if(!f||f===PL.sel)return;PL.sel=f;const [y,m,d]=f.split("-").map(Number);const s2=Math.max(0,Math.floor((new Date(y,m-1,d)-plInicio())/(7*864e5)));
+  PL.sem=s2;pintarSemana()},90)},{passive:true});
 function pintarPlan(){
   const adm=esAdmin();$("pl-fil").hidden=!adm;
   if(adm){const ds=[...new Set([...S.cat.displays.map(d=>d.nombre),...PL.tareas.map(t=>t.para),...S.regs.map(r=>r.display)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
     if(PL.disp&&!ds.includes(PL.disp))PL.disp="";
     $("pl-disp").innerHTML=`<option value="">Todos los displays</option>`+ds.map(d=>`<option value="${esc(d)}" ${d===PL.disp?"selected":""}>${esc(d)}</option>`).join("")}
-  const M=plDatos(),h=iso(hoy()),orden={ret:0,of:1,ta:2};let html="",mes=-1;
-  for(let i=-3;i<PL.dias;i++){const d=hoy();d.setDate(d.getDate()+i);const f=iso(d);
+  const M=plDatos(),h=iso(hoy()),orden={ret:0,of:1,ta:2};let html="",mes=-1;PL.M=M;
+  const desde=-Math.round((hoy()-plInicio())/864e5);
+  for(let i=desde;i<PL.dias;i++){const d=hoy();d.setDate(d.getDate()+i);const f=iso(d);
     if(d.getMonth()!==mes){mes=d.getMonth();html+=`<div class="pl-mes">${MESL[mes]}${d.getFullYear()!==hoy().getFullYear()?" "+d.getFullYear():""}</div>`}
     const its=(M[f]||[]).sort((a,b)=>orden[a.tipo]-orden[b.tipo]||String(a.t&&a.t.hora||"").localeCompare(String(b.t&&b.t.hora||"")));
-    html+=`<div class="pl-dia ${f===h?"hoy":""} ${f<h?"pasado":""}" data-f="${f}" ${f===h?'id="pl-hoy"':""}><div class="pl-fe"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b></div>
+    html+=`<div class="pl-dia ${f===h?"hoy":""} ${f<h?"pasado":""} ${PL.sel===f&&f!==h?"sel":""}" data-f="${f}" ${f===h?'id="pl-hoy"':""}><div class="pl-fe"><small>${DSEM[d.getDay()]}</small><b>${d.getDate()}</b></div>
       <div class="pl-items">${its.length?its.map(x=>plItem(x,f)).join(""):`<div class="pl-nada"><b>No hay nada planeado</b><small>Tocar para crear</small></div>`}</div></div>`}
-  $("pl-lista").innerHTML=html;$("pl-mas").hidden=PL.dias>=180}
+  $("pl-lista").innerHTML=html;$("pl-mas").hidden=PL.dias>=180;if(!PL.sel)PL.sel=h;pintarSemana(M)}
 async function abrirPlan(){if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}
   const prim=!PL.cargada;if(prim)$("pl-lista").innerHTML=`<div class="cargando">Cargando…</div>`;else pintarPlan();
-  abrir("p-plan");if(!prim)return;await actualizarPlan(false);const el=$("pl-hoy");if(el)el.scrollIntoView({block:"start"})}
+  abrir("p-plan");if(!prim)return;await actualizarPlan(false);irADia(iso(hoy()),false)}
 async function actualizarPlan(aviso){
   try{await Promise.all([cargarTareas(),OF.cargada?Promise.resolve():cargarOfertas(false)]);pintarPlan();if(aviso)toast("Actualizado")}
   catch(e){if(e.sesion){cerrar("p-plan");return salir(e.message)}$("pl-lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e.message)}</div>`}}
