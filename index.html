@@ -171,6 +171,13 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 :root[data-theme="dark"]{--oro:#f2b84b}
 .of-cab{display:flex;align-items:center;gap:8px}
 .of-num{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.of-cad{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
+.of-cad button{border:0;background:transparent;padding:11px 4px 9px;font-weight:700;font-size:.86rem;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;line-height:1.15}
+.of-cad button small{display:block;font-weight:500;font-size:.68rem;margin-top:2px}
+.of-cad button[aria-pressed="true"]{color:var(--oro);border-bottom-color:var(--oro)}
+.of-cadsel{display:flex;flex-wrap:wrap;gap:8px}
+.of-cadsel label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:600;color:var(--fg);cursor:pointer;background:var(--surface)}
+.of-cadsel label:has(input:checked){border-color:var(--oro);background:var(--amber-soft);color:var(--oro)}
 .of-chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;background:var(--bg)}
 .of-chips::-webkit-scrollbar{display:none}
 .of-chips .chip{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:.92rem}
@@ -194,6 +201,34 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .of-tag{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--oro);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:99px}
 .of-ahora b{white-space:nowrap}.of-ahora .xq{margin-right:.25em}.of-pre.cant .of-ahora b{font-size:clamp(1.35rem,6.6vw,1.85rem)}.of-pre.cant{gap:6px 12px}.of-pre.cant .of-pct{padding:7px 10px}
 .of-comb{color:var(--oro);font-size:.86rem;margin-top:4px;font-weight:600}
+.cola{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--fg);font-size:.88rem}
+.cola b{display:block}.cola .btn-s{margin-left:auto}
+.it .envio{font-size:.74rem;font-weight:700;color:var(--oro);background:var(--amber-soft);border-radius:99px;padding:2px 8px;margin-left:6px}
+.st-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-t{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st-t small{display:block;color:var(--muted);font-size:.78rem;font-weight:600}
+.st-t b{display:block;font-family:var(--f-display);font-size:1.75rem;line-height:1.15;margin-top:2px}
+.st-t span{font-size:.76rem;color:var(--muted)}
+.st-t.mal b{color:var(--red)}
+.st-sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.st-sec h3{margin:0 0 4px;font-size:1rem}.st-sec p.mini{margin:0 0 10px}
+.st-row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px 10px;align-items:center;padding:5px 0}
+.st-row .nm{font-size:.86rem;overflow-wrap:anywhere}
+.st-row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem}
+.st-bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent)}
+.st-bar.r i{background:var(--red)}
+.st-tab{width:100%;border-collapse:collapse;font-size:.84rem}
+.st-tab th,.st-tab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.st-tab th:first-child,.st-tab td:first-child{text-align:left}
+.st-tab th{color:var(--muted);font-weight:600;font-size:.76rem}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.pr-card .nm{font-weight:700;font-size:1.1rem;line-height:1.25}
+.pr-card .pre{font-family:var(--f-display);font-size:2.6rem;font-weight:700;line-height:1}
+.pr-of{background:var(--amber-soft);border:1px solid var(--oro);border-radius:14px;padding:12px 14px}
+.pr-of b{color:var(--oro);font-size:1.5rem;font-family:var(--f-display)}
+.acc-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.acc-row .tx{flex:1;min-width:0}.acc-row small{display:block;color:var(--muted);font-size:.78rem}
 .pl-cab{display:flex;align-items:center;gap:6px}
 .pl-mes{position:sticky;top:0;z-index:2;background:var(--bg);font-family:var(--f-display);font-size:1.55rem;font-weight:700;text-transform:lowercase;padding:14px max(18px,env(safe-area-inset-left,0px)) 6px}
 .pl-dia{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:8px max(14px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));cursor:pointer;min-height:76px}
@@ -239,11 +274,12 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     </button>
   </header>
   <div class="buscar gut" id="caja-buscar" hidden><input id="q" type="search" placeholder="Buscar producto, presentación o código"></div>
+  <div class="gut" id="cola-box" hidden><div class="cola"><div><b id="cola-t"></b><span id="cola-s"></span></div><button class="btn-s" id="cola-env" type="button">Enviar ahora</button></div></div>
   <div class="aviso gut" id="aviso" hidden></div>
   <div class="chips gut" id="chips">
     <button class="chip" data-f="pdv" aria-pressed="true">Este PDV</button>
     <button class="chip" data-f="todos" aria-pressed="false">Todos mis PDV</button>
-    <button class="chip" data-f="atendidos" aria-pressed="false">Atendidos</button>
+    <button class="chip" data-f="atendidos" aria-pressed="false">Retirados</button>
     <button class="chip" data-f="admin" aria-pressed="false" hidden>Todos los displays</button>
   </div>
   <div class="adm-fil gut" id="adm-fil" hidden>
@@ -251,7 +287,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 24</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 25</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -361,6 +397,14 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><path d="M8 9h.01M15 11l-4 4M11 11h.01M15 15h.01" stroke-linecap="round"/></svg>
       <span>Ofertas<small id="m-of-sub">Precios en promoción</small></span>
     </button>
+    <button class="m-op" id="m-precio" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>
+      <span>Consultar precio<small>Escanea y mira el precio y si tiene oferta</small></span>
+    </button>
+    <button class="m-op" id="m-stats" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span>Estadísticas<small>Displays, PDV y productos · Admin</small></span>
+    </button>
     <button class="m-op" id="m-plan" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4" stroke-linecap="round"/></svg>
       <span>Planificador<small id="m-plan-sub">Retiros, ofertas y tareas por día</small></span>
@@ -375,18 +419,22 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     </a>
     <button class="m-op" id="m-prod" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
-      <span>Agregar producto al catálogo<small>Productos y gramajes nuevos · Admin</small></span>
+      <span>Catálogo de productos<small>Agregar o corregir nombres · Admin</small></span>
     </button>
     <button class="m-op" id="m-cal" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 14v3l2 1" stroke-linecap="round"/></svg>
       <span>Recordatorios en Google Calendar<small id="m-cal-sub">Aviso el día de retiro</small></span>
     </button>
     <div class="m-sep"></div>
+    <button class="m-op" id="m-pin" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span>PIN<small id="m-pin-sub">Cambiar mi PIN</small></span>
+    </button>
     <button class="m-op" id="m-ctx" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 24</div>
+    <div class="m-ver">Escáner en vivo · Versión 25</div>
   </nav>
 </div>
 
@@ -410,7 +458,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <button class="chip" type="button" data-r="mes">Este mes</button>
       <button class="chip" type="button" data-r="sig">Próximo mes</button>
     </div>
-    <div class="f">Estado<div class="seg ancho" id="rep-est"><button type="button" data-v="pend" aria-pressed="true">Pendientes</button><button type="button" data-v="aten" aria-pressed="false">Atendidos</button><button type="button" data-v="todos" aria-pressed="false">Todos</button></div></div>
+    <div class="f">Estado<div class="seg ancho" id="rep-est"><button type="button" data-v="pend" aria-pressed="true">Pendientes</button><button type="button" data-v="aten" aria-pressed="false">Retirados</button><button type="button" data-v="todos" aria-pressed="false">Todos</button></div></div>
     <div class="f">Categoría<div class="seg ancho" id="rep-cat"><button type="button" data-v="todas" aria-pressed="true">Todas</button><button type="button" data-v="CCN" aria-pressed="false">CCN</button><button type="button" data-v="CDN" aria-pressed="false">CDN</button></div></div>
     <div class="rep-res" id="rep-res"></div>
     <button class="btn pri big" id="rep-pdf" type="button">⬇️ Descargar PDF</button>
@@ -420,16 +468,28 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
 
 <!-- Agregar producto al catálogo (solo administrador) -->
 <section class="pant" id="p-prod" hidden aria-labelledby="p-prod-t">
-  <div class="pant-h"><b id="p-prod-t">Agregar al catálogo</b><button class="btn" id="prod-x" type="button">Cerrar</button></div>
+  <div class="pant-h"><b id="p-prod-t">Catálogo de productos</b><button class="btn" id="prod-x" type="button">Cerrar</button></div>
   <div class="pant-b"><div class="in gut">
-    <p class="muted" style="margin:0">Solo tú ves esta opción. Lo que agregues aparece para todos los displays al actualizar.</p>
+    <div class="seg ancho" id="prod-modo"><button type="button" data-v="agregar" aria-pressed="true">Agregar</button><button type="button" data-v="corregir" aria-pressed="false">Corregir nombre</button></div>
+    <p class="muted" style="margin:0" id="prod-intro">Solo los administradores ven esta opción. Lo que agregues aparece para todos los displays al actualizar.</p>
     <div class="f">Categoría<div class="seg ancho" id="prod-cat"><button type="button" data-v="CCN" aria-pressed="true">CCN</button><button type="button" data-v="CDN" aria-pressed="false">CDN</button></div></div>
+    <div id="prod-add" style="display:flex;flex-direction:column;gap:14px">
     <label class="f">Producto (marca) <span class="req">*</span><input id="prod-nom" list="prod-lista" placeholder="Ej. GALLO" autocomplete="off" maxlength="60" style="text-transform:uppercase"></label>
     <datalist id="prod-lista"></datalist>
     <p class="mini" id="prod-info" style="margin:-6px 0 0"></p>
     <label class="f">Presentación / gramaje <span class="req">*</span><input id="prod-pres" placeholder="Ej. CERVEZA GALLO BOTELLA 350 ML 6 PACK" autocomplete="off" maxlength="120" style="text-transform:uppercase"></label>
     <div class="rep-res" id="prod-exist" hidden></div>
     <button class="btn pri big" id="prod-ok" type="button">Guardar en el catálogo</button>
+    </div>
+    <div id="prod-corr" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="f">¿Qué quieres corregir?<div class="seg ancho" id="ren-que"><button type="button" data-v="prod" aria-pressed="true">Nombre del producto</button><button type="button" data-v="pres" aria-pressed="false">Presentación</button></div></div>
+      <label class="f"><span>Producto <span class="req">*</span></span><select id="ren-prod"></select></label>
+      <label class="f" id="ren-pres-box" hidden><span>Presentación <span class="req">*</span></span><select id="ren-pres"></select></label>
+      <label class="f"><span>Nombre correcto <span class="req">*</span></span><input id="ren-nuevo" autocomplete="off" maxlength="120" style="text-transform:uppercase"></label>
+      <p class="mini" style="margin:-6px 0 0">Se corrige en el catálogo, en los códigos guardados y en todos los productos ya registrados.</p>
+      <div id="ren-err" class="err"></div>
+      <button class="btn pri big" id="ren-ok" type="button">Guardar corrección</button>
+    </div>
   </div></div>
 </section>
 
@@ -437,6 +497,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
 <section class="pant" id="p-of" hidden aria-labelledby="p-of-t">
   <div class="pant-h of-cab"><b id="p-of-t">Ofertas</b><span class="of-num" id="of-num">…</span>
     <button class="btn pri" id="of-nueva" type="button" hidden>+ Nueva</button><button class="btn" id="of-x" type="button">Cerrar</button></div>
+  <div class="of-cad" id="of-cad" role="tablist" aria-label="Cadena"></div>
   <div class="of-chips" id="of-chips"></div>
   <div class="pant-b"><div class="of-lista" id="of-lista"><div class="cargando">Cargando ofertas…</div></div></div>
 </section>
@@ -454,6 +515,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <label class="f">Grupo (pestaña)<input id="ofe-gru" list="ofe-grupos" maxlength="40" placeholder="Ej. Cervezas Artesanales"></label>
     </div>
     <datalist id="ofe-grupos"></datalist>
+    <div class="f">Cadenas donde aplica<div class="of-cadsel" id="ofe-cads"></div></div>
     <div class="f">Tipo de oferta<div class="seg ancho" id="ofe-tipo"><button type="button" data-v="1" aria-pressed="true">Precio rebajado</button><button type="button" data-v="n" aria-pressed="false">Por cantidad</button></div></div>
     <div class="row2" id="ofe-cant-box" hidden>
       <label class="f"><span>Llevando (unidades) <span class="req">*</span></span><input id="ofe-cant" type="number" inputmode="numeric" step="1" min="2" max="99" value="2"></label>
@@ -490,6 +552,46 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <p><b>Para terminar (solo una vez):</b></p>
       <p>1. Abre tu Gmail: te llegó un correo para <b>agregar el calendario</b> "Retiros · <span id="cal-nom"></span>". Toca el enlace.</p>
       <p>2. En la app <b>Google Calendar</b>: ☰ → Configuración → <b>Retiros · <span id="cal-nom2"></span></b> → Notificaciones predeterminadas → <b>A la hora del evento</b>.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- Consultar precio -->
+<section class="pant" id="p-precio" hidden aria-labelledby="p-precio-t">
+  <div class="pant-h"><b id="p-precio-t">Consultar precio</b><button class="btn" id="pr-x" type="button">Cerrar</button></div>
+  <div class="pant-b"><div class="in gut" id="pr-in"></div></div>
+</section>
+
+<!-- Estadísticas -->
+<section class="pant" id="p-stats" hidden aria-labelledby="p-stats-t">
+  <div class="pant-h"><b id="p-stats-t">Estadísticas</b><button class="btn" id="st-x" type="button">Cerrar</button></div>
+  <div class="pant-b"><div class="in gut">
+    <div class="row2">
+      <label class="f">Display<select id="st-disp"></select></label>
+      <label class="f">Vencen<select id="st-per"><option value="todo">Todo</option><option value="mes">Este mes</option><option value="pas">Mes pasado</option><option value="sig">Próximo mes</option><option value="3m">Últimos 3 meses</option></select></label>
+    </div>
+    <div id="st-in"></div>
+  </div></div>
+</section>
+
+<!-- PIN -->
+<section class="pant" id="p-pin" hidden aria-labelledby="p-pin-t">
+  <div class="pant-h"><b id="p-pin-t">PIN</b><button class="btn" id="pin-x" type="button">Cerrar</button></div>
+  <div class="pant-b"><div class="in gut">
+    <div class="st-sec" style="display:flex;flex-direction:column;gap:12px">
+      <h3>Cambiar mi PIN</h3>
+      <label class="f"><span>PIN actual <span class="req">*</span></span><input id="cp-act" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <div class="row2">
+        <label class="f"><span>PIN nuevo <span class="req">*</span></span><input id="cp-new" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label class="f"><span>Repetir <span class="req">*</span></span><input id="cp-new2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      </div>
+      <div id="cp-err" class="err"></div>
+      <button class="btn pri big" id="cp-ok" type="button">Cambiar PIN</button>
+    </div>
+    <div class="st-sec" id="rp-box" hidden>
+      <h3>Restablecer PIN de un display</h3>
+      <p class="mini">Si un display olvidó su PIN, tócalo aquí. La próxima vez que entre, creará uno nuevo.</p>
+      <div id="rp-lista"><div class="cargando">Cargando…</div></div>
     </div>
   </div></div>
 </section>
@@ -545,7 +647,7 @@ async function post(cuerpo){
   if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))throw new Error("Falta poner la URL de Apps Script en index.html (API_URL).");
   let r;
   try{r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...cuerpo,clave:CLAVE}),redirect:"follow"})}
-  catch(e){throw new Error("Sin conexión. Revisa tu internet.")}
+  catch(e){const x=new Error("Sin conexión. Revisa tu internet.");x.red=true;throw x}
   let j=null;try{j=await r.json()}catch(e){}
   if(!j)throw new Error("Apps Script no respondió bien. Revisa que esté implementado con acceso \"Cualquier usuario\".");
   if(!j.ok){const e=new Error(j.error||"Error desconocido");if(j.sesion===false)e.sesion=true;throw e}
@@ -637,13 +739,13 @@ function renderLista(){
     return `<div class="it ${done?"done":""}" data-id="${esc(r.id)}">
       <div class="foto">${foto?`<img src="${esc(foto)}" alt="">`:esc((r.producto||"?").slice(0,1))}</div>
       <div>
-        <div class="cab"><span class="fv">Vence ${fLarga(r.fecha)}</span><span class="cat">${esc(r.categoria)}</span></div>
+        <div class="cab"><span class="fv">Vence ${fLarga(r.fecha)}</span><span class="cat">${esc(r.categoria)}</span>${r.sinEnviar?'<span class="envio">Sin enviar</span>':""}</div>
         <div class="nm">${esc(nombre)}</div>
         <div class="cod">${cod?esc(cod)+" · ":""}${esc(r.cantidad)} und${S.filtro==="admin"?(S.af.disp?"":" · "+esc(r.display))+(S.af.pdv?"":" · "+esc(r.pdv)):S.filtro!=="pdv"?" · "+esc(r.pdv):""}</div>
-        <div class="pie">${done?`<span class="mini">Atendido</span>`:`<span class="pill n-${k}">${txtRet(n)}</span>`}
-          ${done?`<button class="btn-s" data-act="estado">Reabrir</button>`:n<=0?`<button class="btn-s" data-act="estado">Atendido</button>`:`<span class="mini" style="margin-left:auto">Retirar el ${fCorta(fechaRetiro(r))}</span>`}</div>
+        <div class="pie">${done?`<span class="mini">Retirado</span>`:`<span class="pill n-${k}">${txtRet(n)}</span>`}
+          ${done?`<button class="btn-s" data-act="estado">Reabrir</button>`:n<=0?`<button class="btn-s" data-act="estado">Retirado</button>`:`<span class="mini" style="margin-left:auto">Retirar el ${fCorta(fechaRetiro(r))}</span>`}</div>
       </div></div>`}).join("")
-    :`<div class="vacio">${!SES?"<b>Entra con tu PIN</b>Toca el título de arriba para empezar.":S.filtro==="atendidos"?"<b>Sin productos atendidos</b>Aquí aparecen los que marques como atendidos.":S.q?"<b>Nada coincide con la búsqueda</b>":"<b>No hay productos registrados aquí</b>Toca el botón + para escanear el primero."}</div>`;
+    :`<div class="vacio">${!SES?"<b>Entra con tu PIN</b>Toca el título de arriba para empezar.":S.filtro==="atendidos"?"<b>Sin productos retirados</b>Aquí aparecen los que marques como retirados.":S.q?"<b>Nada coincide con la búsqueda</b>":"<b>No hay productos registrados aquí</b>Toca el botón + para escanear el primero."}</div>`;
 }
 $("chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;S.filtro=c.dataset.f;renderLista()};
 $("btn-buscar").onclick=()=>{const b=$("caja-buscar");b.hidden=!b.hidden;if(!b.hidden)$("q").focus();else{$("q").value="";S.q="";renderLista()}};
@@ -652,8 +754,10 @@ $("lista").addEventListener("click",async e=>{const b=e.target.closest("[data-ac
   const id=b.closest(".it").dataset.id;const r=S.regs.find(x=>x.id===id);if(!r)return;
   if(r.estado!=="atendido"&&diasRet(r)>0){toast("Se puede marcar desde el "+fCorta(fechaRetiro(r)));return}
   const est=r.estado==="atendido"?"pendiente":"atendido";b.disabled=true;b.textContent="…";
-  try{S.regs=await api("cambiarEstado",id,est);renderLista();toast(est==="atendido"?"Marcado como atendido":"Reabierto")}
-  catch(err){if(err.sesion)return salir(err.message);toast(err.message||"No se pudo actualizar");b.disabled=false;b.textContent=r.estado==="atendido"?"Reabrir":"Atendido"}});
+  if(r.sinEnviar){toast("Espera a que se envíe este producto");b.disabled=false;b.textContent=r.estado==="atendido"?"Reabrir":"Retirado";return}
+  try{S.regs=await api("cambiarEstado",id,est);renderLista();toast(est==="atendido"?"Marcado como retirado":"Reabierto")}
+  catch(err){if(err.sesion)return salir(err.message);
+    if(err.red){encolar({tipo:"estado",id,estado:est});r.estado=est;renderLista();toast("Sin internet: se enviará cuando vuelva la señal");return}toast(err.message||"No se pudo actualizar");b.disabled=false;b.textContent=r.estado==="atendido"?"Reabrir":"Retirado"}});
 
 /* ---------- entrar con PIN y elegir PDV ---------- */
 const NUEVO="__nuevo__";let NOMBRES=[];
@@ -756,8 +860,11 @@ function recorteDeMarco(v){const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)re
   const s=Math.min(1,1280/sw);cvMarco.width=Math.round(sw*s);cvMarco.height=Math.round(sh*s);
   cvMarco.getContext("2d",{willReadFrequently:true}).drawImage(v,sx,sy,sw,sh,0,0,cvMarco.width,cvMarco.height);return cvMarco}
 function modoVivo(on){$("cam").classList.toggle("vivo",on);$("video").hidden=!on;$("marco").hidden=!on;$("ilus").style.display=on?"none":""}
-async function abrirCamara(){
-  if(!SES||!S.ctx.pdv){SES?abrirPdv():abrirEntrar();toast(SES?"Primero elige tu PDV":"Primero entra con tu PIN");return}
+let CAM_MODO="registrar";
+function alCodigo(cod){CAM_MODO==="precio"?mostrarPrecio(cod):iniciarRegistro(cod)}
+async function abrirCamara(modo){CAM_MODO=modo==="precio"?"precio":"registrar";
+  if(CAM_MODO==="registrar"&&(!SES||!S.ctx.pdv)){SES?abrirPdv():abrirEntrar();toast(SES?"Primero elige tu PDV":"Primero entra con tu PIN");return}
+  $("p-cam-t").textContent=CAM_MODO==="precio"?"Consultar precio":"Código de barras";$("cam-sin").hidden=CAM_MODO==="precio";
   $("cam-manual").hidden=true;$("cod-man").value="";modoVivo(true);$("cam-est").textContent="Abriendo la cámara…";abrir("p-cam");leyendo=true;
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -774,19 +881,19 @@ async function abrirCamara(){
     $("cam-est").textContent=e&&e.name==="NotAllowedError"?"Sin permiso para la cámara. Actívalo en el candado de la barra de Chrome, o toma una foto del código.":"No se pudo abrir la cámara. Toma una foto del código o escríbelo."}
 }
 function pararCamara(){leyendo=false;clearTimeout(loopT);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$("video");v.srcObject=null}
-function encontrado(cod){if(!leyendo)return;cod=normCod(cod);pararCamara();if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}cerrar("p-cam");iniciarRegistro(cod)}
+function encontrado(cod){if(!leyendo)return;cod=normCod(cod);pararCamara();if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}cerrar("p-cam");alCodigo(cod)}
 function pantallaCodigo(msg){pararCamara();modoVivo(false);$("cam-manual").hidden=true;$("cod-man").value="";$("cam-est").textContent=msg;abrir("p-cam")}
-$("fab").onclick=abrirCamara;
+$("fab").onclick=()=>abrirCamara("registrar");
 $("cam-foto").onclick=()=>{pararCamara();$("file-cod").click()};
 $("cam-x").onclick=()=>{pararCamara();cerrar("p-cam")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&stream){pararCamara();cerrar("p-cam")}});
 $("cam-man").onclick=()=>{pararCamara();modoVivo(false);$("cam-est").textContent="Escribe los números que aparecen debajo de las barras.";$("cam-manual").hidden=false;$("cod-man").focus()};
-$("cod-ok").onclick=()=>{const c=normCod($("cod-man").value);if(c.length<4){toast("Escribe el código completo");return}cerrar("p-cam");iniciarRegistro(c)};
+$("cod-ok").onclick=()=>{const c=normCod($("cod-man").value);if(c.length<4){toast("Escribe el código completo");return}cerrar("p-cam");alCodigo(c)};
 $("cam-sin").onclick=()=>{pararCamara();cerrar("p-cam");iniciarRegistro("")};
 $("file-cod").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("leyendo").hidden=false;
   let cod="";try{const img=await cargarImagen(f);cod=normCod(await leerCodigo(img))}catch(err){cod=""}
   $("leyendo").hidden=true;
-  if(cod){if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}cerrar("p-cam");iniciarRegistro(cod)}
+  if(cod){if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}cerrar("p-cam");alCodigo(cod)}
   else pantallaCodigo("No encontré el código en la foto. Toma otra más de cerca, con el código derecho y buena luz, o escríbelo.")};
 async function miniatura(file){const img=await cargarImagen(file);const max=320;const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
   const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
@@ -897,9 +1004,11 @@ function comprimir(c){
   let u=prueba("image/webp")||prueba("image/jpeg");
   if(!u){const m=document.createElement("canvas");const k=.75;m.width=Math.round(c.width*k);m.height=Math.round(c.height*k);const g=m.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,m.width,m.height);return comprimir(m)}
   return u}
-function fotoOriginal(img){const max=640;const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
-  const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const g=c.getContext("2d");g.imageSmoothingQuality="high";
-  g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return comprimir(c)}
+// Foto sin recortar: queda cuadrada y centrada sobre blanco, igual que las recortadas.
+function fotoOriginal(img){const L=640,s=Math.min(L/img.naturalWidth,L/img.naturalHeight,1.6);
+  const w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
+  const c=document.createElement("canvas");c.width=c.height=L;const g=c.getContext("2d");g.imageSmoothingQuality="high";
+  g.fillStyle="#fff";g.fillRect(0,0,L,L);g.drawImage(img,Math.round((L-w)/2),Math.round((L-h)/2),w,h);return comprimir(c)}
 /* ---------- recorte inteligente (IA en el teléfono, como Photoroom) ---------- */
 // Usa el archivo recortador.js (subido junto a este index.html). El modelo se descarga la primera vez (~45 MB) y luego queda guardado.
 /* Modo rápido del recortador: usa coi.js para poder trabajar con todos los núcleos del teléfono (se recarga una sola vez). */
@@ -1113,8 +1222,7 @@ function componerPro(img,reg,ref,aw,ah){
   pg.drawImage(mc,cb.x0,cb.y0,cb.x1-cb.x0+1,cb.y1-cb.y0+1,0,0,dw,dh);pg.globalCompositeOperation="source-over";
   const id=pg.getImageData(0,0,dw,dh);descontaminar(id.data,dw,dh,4);pg.putImageData(id,0,0);
   const o=document.createElement("canvas");o.width=o.height=OUT;const og=o.getContext("2d");og.fillStyle="#fff";og.fillRect(0,0,OUT,OUT);
-  og.save();og.shadowColor="rgba(0,0,0,.14)";og.shadowBlur=26;og.shadowOffsetY=12;og.drawImage(p,dx,dy);og.restore();
-  og.drawImage(p,dx,dy);
+  og.drawImage(p,dx,dy);   // fondo blanco liso, sin sombra
   return comprimir(o)}
 const FE={orig:"",sinFondo:null,usarSin:true,turno:0};
 function abrirEditorFoto(img,desdeCamara){
@@ -1160,7 +1268,10 @@ async function guardar(){
   try{const d=await api("guardarEscaneo",{display:S.ctx.display,pdv:S.ctx.pdv,codigo:R.codigo,categoria:R.categoria,producto:R.producto,presentacion:R.presentacion,
       foto:R.fotoNueva||"",cantidad:Number(R.cantidad),fecha:R.fecha,lote:R.lote.trim()});
     cargar(d);S.reg=null;cerrar("p-reg");S.filtro="pdv";renderLista();window.scrollTo(0,0);toast("Producto guardado")}
-  catch(e2){S.guardando=false;if(e2.sesion){S.reg=null;cerrar("p-reg");salir(e2.message);return}pintarRegistro();$("r-err").textContent="No se pudo guardar: "+(e2&&e2.message||"revisa tu conexión");return}
+  catch(e2){S.guardando=false;if(e2.sesion){S.reg=null;cerrar("p-reg");salir(e2.message);return}
+    if(e2.red){guardarSinInternet({display:S.ctx.display,pdv:S.ctx.pdv,codigo:R.codigo,categoria:R.categoria,producto:R.producto,presentacion:R.presentacion,
+      foto:R.fotoNueva||"",cantidad:Number(R.cantidad),fecha:R.fecha,lote:R.lote.trim()});return}
+    pintarRegistro();$("r-err").textContent="No se pudo guardar: "+(e2&&e2.message||"revisa tu conexión");return}
   S.guardando=false}
 
 /* ---------- lista de opciones a pantalla completa ---------- */
@@ -1174,14 +1285,17 @@ $("opc-list").onclick=e=>{const o=e.target.closest(".opt");if(!o)return;cerrar("
 $("opc-x").onclick=()=>{cerrar("p-opc");const r=opcRes;opcRes=null;r&&r(null)};
 
 /* ---------- datos ---------- */
-function cargar(d){S.cat=d.catalogo||S.cat;S.regs=d.registros||[];S.codigos=d.codigos||[];if(d.reglas)S.reglas=d.reglas;
+function cargar(d,local){S.cat=d.catalogo||S.cat;S.regs=d.registros||[];S.codigos=d.codigos||[];if(d.reglas)S.reglas=d.reglas;
+  if(!local)guardarCopia(d);mezclarCola();
   if(S.ctx.display){let d=S.cat.displays.find(x=>x.nombre===S.ctx.display);
     if(!d){d={nombre:S.ctx.display,pdvs:[]};S.cat.displays.push(d)}          // display recién agregado: se mantiene
     d.pdvs=(d.pdvs||[]).filter(Boolean);if(S.ctx.pdv&&!d.pdvs.includes(S.ctx.pdv))d.pdvs.push(S.ctx.pdv)}}
 async function refrescar(aviso){if(!SES){if(aviso)abrirEntrar();return}$("btn-act").disabled=true;
-  try{cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado");cargarOfertas(!$("p-of").hidden);
+  try{if(COLA.length)await enviarCola(true);cargar(await api("getDataEscaner"));renderLista();if(aviso)toast("Actualizado");cargarOfertas(!$("p-of").hidden);
     cargarTareas().then(()=>{if(!$("p-plan").hidden)pintarPlan()}).catch(()=>{})}
-  catch(e){if(e.sesion){salir(e.message);return}if(aviso)toast("No se pudo actualizar. Revisa tu conexión.");else $("lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e&&e.message||"Revisa tu conexión y recarga.")}</div>`}
+  catch(e){if(e.sesion){salir(e.message);return}
+    if(e.red&&usarCopia()){renderLista();if(aviso)toast("Sin internet: mostrando lo último guardado en el teléfono");return}
+    if(aviso)toast("No se pudo actualizar. Revisa tu conexión.");else $("lista").innerHTML=`<div class="vacio"><b>No se pudo cargar</b>${esc(e&&e.message||"Revisa tu conexión y recarga.")}</div>`}
   finally{$("btn-act").disabled=false}}
 $("btn-act").onclick=()=>refrescar(true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("p-reg").hidden&&$("p-cam").hidden)refrescar(false)});
@@ -1191,7 +1305,7 @@ function abrirMenu(){const d=S.ctx.display;
   $("m-nom").textContent=d||"Elige tu nombre";
   $("m-pdv").textContent=d?S.ctx.pdv:"Fechas Próximas";
   $("m-lineas").href="lineas.html"+(d?`?display=${encodeURIComponent(d)}&pdv=${encodeURIComponent(S.ctx.pdv)}`:"");
-  $("m-prod").hidden=!esAdmin();
+  $("m-prod").hidden=!esAdmin();$("m-stats").hidden=!esAdmin();$("m-pin-sub").textContent=esAdmin()?"Cambiar mi PIN · restablecer el de un display":"Cambiar mi PIN";
   const cc=S.calendario||{};$("m-cal-sub").textContent=cc.correo?"Activados · "+cc.correo:"Aviso el día de retiro";
   $("menu").hidden=false;document.body.style.overflow="hidden"}
 function cerrarMenu(){$("menu").hidden=true;if([...document.querySelectorAll(".pant")].every(p=>p.hidden))document.body.style.overflow=""}
@@ -1212,8 +1326,16 @@ async function cargarOfertas(mostrar){if(!SES)return;
     const vig=OF.lista.filter(o=>!o.vencida).length;$("m-of-sub").textContent=vig?`${vig} ${vig===1?"oferta vigente":"ofertas vigentes"}`:"Sin ofertas vigentes";
     if(mostrar)pintarOfertas()}
   catch(e){if(e.sesion){cerrar("p-of");return salir(e.message)}if(mostrar){$("of-lista").innerHTML=`<div class="vacio"><b>No se pudieron cargar</b>${esc(e.message)}</div>`;$("of-num").textContent="—"}}}
+// Cadenas: las ofertas se dividen en pestañas. Una oferta sin cadena aplica a todas.
+const CADENAS=[{v:"MANTICA",t:"Mantica",s:"Colonia · Ahorramas"},{v:"AM-PM",t:"AM-PM",s:""},{v:"SUPER 7",t:"Super 7",s:""},{v:"TIENDAS PRONTO",t:"T. Pronto",s:"Tiendas Pronto"}];
+function cadenaDePdv(p){p=String(p||"").toUpperCase();
+  if(/COLONIA|AHORRAMAS|MANTICA/.test(p))return"MANTICA";if(/AM.?PM/.test(p))return"AM-PM";if(/SUPER ?7/.test(p))return"SUPER 7";if(/PRONTO/.test(p))return"TIENDAS PRONTO";return""}
+const enCadena=(o,c)=>!o.cadenas||!o.cadenas.length||o.cadenas.includes(c);
 function pintarOfertas(){
-  const L=OF.lista.slice().sort((a,b)=>(a.vencida-b.vencida)||String(a.grupo).localeCompare(String(b.grupo),"es")||String(a.hasta).localeCompare(String(b.hasta))||String(a.producto).localeCompare(String(b.producto),"es"));
+  if(!OF.cadena)OF.cadena=cadenaDePdv(S.ctx.pdv)||"MANTICA";
+  $("of-cad").innerHTML=CADENAS.map(c=>{const k=OF.lista.filter(o=>!o.vencida&&enCadena(o,c.v)).length;
+    return `<button type="button" role="tab" data-c="${c.v}" aria-pressed="${OF.cadena===c.v}">${esc(c.t)} (${k})${c.s?`<small>${esc(c.s)}</small>`:""}</button>`}).join("");
+  const L=OF.lista.filter(o=>enCadena(o,OF.cadena)).slice().sort((a,b)=>(a.vencida-b.vencida)||String(a.grupo).localeCompare(String(b.grupo),"es")||String(a.hasta).localeCompare(String(b.hasta))||String(a.producto).localeCompare(String(b.producto),"es"));
   const grupos=[...new Set(L.map(o=>o.grupo||"Otros"))];if(OF.grupo&&!grupos.includes(OF.grupo))OF.grupo="";
   const vig=L.filter(o=>!o.vencida).length;$("of-num").textContent=`${vig} ${vig===1?"oferta":"ofertas"}`;$("of-nueva").hidden=!esAdmin();
   $("of-chips").innerHTML=`<button class="chip" type="button" data-g="" aria-pressed="${!OF.grupo}">Todas <i>${L.length}</i></button>`+
@@ -1236,6 +1358,7 @@ $("m-of").onclick=()=>{cerrarMenu();if(!SES){abrirEntrar();toast("Primero entra 
   if(OF.cargada)pintarOfertas();else{$("of-lista").innerHTML=`<div class="cargando">Cargando ofertas…</div>`;$("of-chips").innerHTML=""}
   abrir("p-of");cargarOfertas(true)};
 $("of-x").onclick=()=>cerrar("p-of");
+$("of-cad").onclick=e=>{const b=e.target.closest("button");if(!b)return;OF.cadena=b.dataset.c;OF.grupo="";pintarOfertas();$("of-lista").scrollTop=0};
 $("of-chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;OF.grupo=c.dataset.g;pintarOfertas()};
 $("of-lista").onclick=e=>{if(!esAdmin())return;const c=e.target.closest(".of-card");if(!c)return;abrirEditorOferta(OF.lista.find(o=>o.id===c.dataset.id))};
 $("of-nueva").onclick=()=>abrirEditorOferta(null);
@@ -1273,6 +1396,8 @@ function abrirEditorOferta(o){
   $("ofe-hasta").value=o?o.hasta:(ultHasta||iso(new Date(hoy().getTime()+7*864e5)));
   OF.unit=0;OF.antesAuto=-1;const n0=o?Number(o.cantidad)||1:1;$("ofe-cant").value=n0>1?n0:2;$("ofe-promo").value=o&&o.promo||"";ponerTipo(n0>1?"n":"1");
   $("ofe-promos").innerHTML=[...new Set(OF.lista.map(x=>x.promo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
+  const cs=o?(o.cadenas&&o.cadenas.length?o.cadenas:CADENAS.map(c=>c.v)):[OF.cadena||"MANTICA"];
+  $("ofe-cads").innerHTML=CADENAS.map(c=>`<label><input type="checkbox" value="${c.v}" ${cs.includes(c.v)?"checked":""}> ${esc(c.s&&c.v==="MANTICA"?"Mantica (Colonia/Ahorramas)":c.s||c.t)}</label>`).join("");
   OFCAT=o&&o.categoria?o.categoria:"CCN";$("ofe-cat").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===OFCAT));
   $("ofe-grupos").innerHTML=[...new Set(OF.lista.map(x=>x.grupo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
   $("ofe-del").hidden=!o;$("ofe-del").dataset.ok="";$("ofe-del").textContent="Eliminar oferta";
@@ -1296,9 +1421,10 @@ $("ofe-nom").addEventListener("input",async()=>{const v=$("ofe-nom").value.trim(
   else if(!x&&OF.codDeNombre){OF.codDeNombre=false;$("ofe-cod").value="";$("ofe-antes").value="";previewOf();
     $("ofe-info").textContent="Producto que no está en el catálogo: escribe el código (si tiene) y los precios."}});
 $("ofe-ok").onclick=async()=>{const err=$("ofe-err");err.textContent="";
+  const cadenas=[...document.querySelectorAll("#ofe-cads input:checked")].map(x=>x.value);if(!cadenas.length)return err.textContent="Marca al menos una cadena.";
   const o={id:OF.edit?OF.edit.id:"",codigo:normCod($("ofe-cod").value),producto:$("ofe-nom").value.trim(),categoria:OFCAT,grupo:$("ofe-gru").value.trim(),
     antes:Number($("ofe-antes").value),ahora:Number($("ofe-ahora").value),hasta:$("ofe-hasta").value,nota:$("ofe-nota").value.trim(),
-    cantidad:cantOf(),promo:OF.tipo==="n"?$("ofe-promo").value.replace(/\s+/g," ").trim():""};
+    cadenas,cantidad:cantOf(),promo:OF.tipo==="n"?$("ofe-promo").value.replace(/\s+/g," ").trim():""};
   if(o.producto.length<2)return err.textContent="Escribe el nombre del producto.";
   if(!(o.antes>0)||!(o.ahora>0))return err.textContent="Escribe el precio de antes y el de oferta.";
   if(o.ahora>=o.antes)return err.textContent="El precio de oferta debe ser menor que el de antes.";
@@ -1315,6 +1441,132 @@ $("ofe-del").onclick=async()=>{const b=$("ofe-del");if(!OF.edit)return;
   try{const j=await post({accion:"etq_oferta_borrar",display:SES.display,token:SES.token,id:OF.edit.id});OF.lista=j.ofertas||[];cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast("Oferta eliminada")}
   catch(e){if(e.sesion){cerrar("p-ofed");cerrar("p-of");return salir(e.message)}$("ofe-err").textContent=e.message}
   finally{b.disabled=false}};
+
+
+/* ---------- sin internet: los registros se guardan en el teléfono y se envían solos ---------- */
+let COLA=[];try{COLA=JSON.parse(ls.get("esc-cola")||"[]")||[]}catch(e){COLA=[]}
+let ENVIANDO=false;
+function guardarColaLs(){try{ls.set("esc-cola",JSON.stringify(COLA))}catch(e){toast("El teléfono no tiene espacio para guardar sin internet")}}
+function colaMia(){return SES?COLA.filter(x=>x.disp===SES.display):[]}
+function encolar(x){x.disp=SES.display;x.t=Date.now();x.k=x.k||("tmp-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));COLA.push(x);guardarColaLs();pintarCola()}
+function guardarSinInternet(datos){const x={tipo:"guardar",datos};encolar(x);mezclarCola();
+  S.reg=null;cerrar("p-reg");S.filtro="pdv";renderLista();window.scrollTo(0,0);toast("Sin internet: quedó guardado en el teléfono y se enviará solo")}
+// pone en la lista lo que todavía no se envió
+function mezclarCola(){if(!SES)return;S.regs=S.regs.filter(r=>!r.sinEnviar);
+  colaMia().forEach(x=>{if(x.tipo==="guardar"){const d=x.datos;S.regs.push({id:x.k,display:d.display,pdv:d.pdv,categoria:d.categoria,producto:d.producto,presentacion:d.presentacion,cantidad:d.cantidad,fecha:d.fecha,lote:d.lote,estado:"pendiente",sinEnviar:true})}
+    else if(x.tipo==="estado"){const r=S.regs.find(y=>String(y.id)===String(x.id));if(r)r.estado=x.estado}})}
+function pintarCola(){const n=colaMia().length,box=$("cola-box");box.hidden=!n;if(!n)return;
+  $("cola-t").textContent=ENVIANDO?"Enviando…":`${n} ${n===1?"cambio sin enviar":"cambios sin enviar"}`;
+  $("cola-s").textContent=navigator.onLine===false?"Sin internet. Se envía solo cuando vuelva la señal.":"Se envía solo; también puedes tocar “Enviar ahora”.";$("cola-env").disabled=ENVIANDO}
+async function enviarCola(desdeRefrescar){if(ENVIANDO||!SES)return;const mia=colaMia();if(!mia.length){pintarCola();return}
+  ENVIANDO=true;pintarCola();let ok=0;
+  try{for(const x of mia){
+      try{if(x.tipo==="guardar")await api("guardarEscaneo",x.datos);else await api("cambiarEstado",x.id,x.estado);ok++}
+      catch(e){if(e.red||e.sesion)break;toast("No se pudo enviar un cambio: "+e.message)}
+      COLA=COLA.filter(y=>y!==x);guardarColaLs()}}
+  finally{ENVIANDO=false;pintarCola()}
+  if(ok){toast(ok===1?"Se envió 1 cambio guardado sin internet":`Se enviaron ${ok} cambios guardados sin internet`);if(!desdeRefrescar)refrescar(false)}}
+$("cola-env").onclick=()=>enviarCola(false);
+window.addEventListener("online",()=>{pintarCola();enviarCola(false)});
+window.addEventListener("offline",pintarCola);
+setInterval(()=>{if(colaMia().length&&navigator.onLine!==false)enviarCola(false)},45000);
+// copia de lo último cargado, para abrir la lista sin internet (sin fotos, para que quepa)
+function guardarCopia(d){if(!SES)return;try{ls.set("esc-copia",JSON.stringify({disp:SES.display,t:Date.now(),d:{catalogo:d.catalogo,registros:d.registros,reglas:d.reglas,
+  codigos:(d.codigos||[]).map(c=>({codigo:c.codigo,categoria:c.categoria,producto:c.producto,presentacion:c.presentacion,foto:String(c.foto||"").length<9000?c.foto:""}))}}))}
+  catch(e){try{ls.set("esc-copia","")}catch(e2){}}}
+function usarCopia(){if(!SES)return false;let c=null;try{c=JSON.parse(ls.get("esc-copia")||"null")}catch(e){}
+  if(!c||c.disp!==SES.display||!c.d)return false;cargar(c.d,true);return true}
+
+/* ---------- consultar precio escaneando ---------- */
+$("m-precio").onclick=()=>{cerrarMenu();if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}abrirCamara("precio");catalogoPrecios();if(!OF.cargada)cargarOfertas(false)};
+$("pr-x").onclick=()=>cerrar("p-precio");
+async function mostrarPrecio(cod){cod=normCod(cod);$("pr-in").innerHTML=`<div class="cargando">Buscando ${esc(cod)}…</div>`;abrir("p-precio");
+  const [cat]=await Promise.all([catalogoPrecios(),OF.cargada?0:cargarOfertas(false).catch(()=>{})]);
+  const k=cat[cod],cd=porCodigo(cod),nom=nombreOf(k)||tituloOf((cd&&(cd.presentacion||cd.producto))||"");
+  const cad=cadenaDePdv(S.ctx.pdv),hoyI=iso(hoy());
+  const ofs=OF.lista.filter(o=>!o.vencida&&normCod(o.codigo)===cod&&(!o.hasta||o.hasta>=hoyI)).sort((a,b)=>(cad&&enCadena(b,cad))-(cad&&enCadena(a,cad)));
+  const foto=cd&&cd.foto;
+  $("pr-in").innerHTML=(nom||k||ofs.length?`<div class="pr-card">
+      ${foto?`<div class="foto" style="width:96px;height:96px"><img src="${esc(foto)}" alt=""></div>`:""}
+      <div class="nm">${esc(nom||ofs[0]&&ofs[0].producto||"Producto")}</div>
+      <div class="mini">Código ${esc(cod)}${k&&k.marca?" · "+esc(k.marca):""}</div>
+      ${k&&k.precio?`<div class="mini" style="margin-top:8px">Precio normal</div><div class="pre">C$${dinero(k.precio)}</div>`:`<div class="mini" style="margin-top:8px">Este producto no tiene precio guardado.</div>`}
+    </div>`:`<div class="vacio"><b>No encontré este código</b>${esc(cod)} no está en el catálogo ni en la lista de precios.</div>`)+
+    (ofs.length?ofs.map(o=>{const n=Number(o.cantidad)||1,aqui=!cad||enCadena(o,cad);
+      return `<div class="pr-of"><div class="mini" style="font-weight:700;color:var(--oro)">${aqui?"EN OFERTA":"Oferta en otra cadena"}${o.cadenas&&o.cadenas.length?" · "+o.cadenas.map(c=>(CADENAS.find(x=>x.v===c)||{t:c}).t).join(", "):" · todas las cadenas"}</div>
+        <b>${n>1?n+" x ":""}C$${dinero(o.ahora)}</b> <span class="mini">antes C$${dinero(o.antes)} · ahorro C$${dinero(o.antes-o.ahora)}</span>
+        <div class="mini">Hasta ${fCompleta(o.hasta)}${o.promo?" · "+esc(o.promo):""}</div></div>`}).join(""):(nom||k?`<p class="mini" style="margin:0">Sin oferta vigente para este producto.</p>`:""))+
+    `<button class="btn pri big" id="pr-otro" type="button">Escanear otro</button>`;
+  $("pr-otro").onclick=()=>{cerrar("p-precio");abrirCamara("precio")}}
+
+/* ---------- estadísticas (solo administradores) ---------- */
+const ST={disp:"",per:"todo"};
+$("m-stats").onclick=()=>{cerrarMenu();if(!esAdmin()){toast("Solo los administradores");return}pintarStats();abrir("p-stats")};
+$("st-x").onclick=()=>cerrar("p-stats");
+$("st-disp").onchange=()=>{ST.disp=$("st-disp").value;pintarStats()};
+$("st-per").onchange=()=>{ST.per=$("st-per").value;pintarStats()};
+function enPeriodo(f){if(ST.per==="todo")return true;if(!f)return false;const h=hoy(),y=h.getFullYear(),m=h.getMonth();
+  const mes=(a,b)=>{const d=new Date(y,m+a,1),e=new Date(y,m+b,1);return f>=iso(d)&&f<iso(e)};
+  return ST.per==="mes"?mes(0,1):ST.per==="pas"?mes(-1,0):ST.per==="sig"?mes(1,2):mes(-2,1)}
+function barras(lista,max,roja){return lista.map(([n,v,sub])=>`<div class="st-row" title="${esc(n)}: ${v}"><div class="nm">${esc(n)}${sub?`<span class="mini"> · ${esc(sub)}</span>`:""}</div><div class="v">${v}</div>
+  <div class="st-bar ${roja?"r":""}"><i style="width:${max?Math.max(2,Math.round(v/max*100)):0}%"></i></div></div>`).join("")}
+function pintarStats(){
+  const ds=[...new Set([...S.cat.displays.map(d=>d.nombre),...S.regs.map(r=>r.display)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+  if(ST.disp&&!ds.includes(ST.disp))ST.disp="";
+  $("st-disp").innerHTML=`<option value="">Todos</option>`+ds.map(d=>`<option value="${esc(d)}" ${d===ST.disp?"selected":""}>${esc(d)}</option>`).join("");
+  const R=S.regs.filter(r=>!r.sinEnviar&&(!ST.disp||r.display===ST.disp)&&enPeriodo(r.fecha));
+  const pend=R.filter(r=>r.estado!=="atendido"),ret=R.filter(r=>r.estado==="atendido"),atr=pend.filter(r=>diasRet(r)<0),hoyR=pend.filter(r=>diasRet(r)===0);
+  const und=a=>a.reduce((t,r)=>t+(Number(r.cantidad)||0),0);
+  if(!R.length){$("st-in").innerHTML=`<div class="vacio"><b>Sin datos</b>No hay productos registrados con estos filtros.</div>`;return}
+  const cont=(a,key)=>{const m={};a.forEach(r=>{const k=key(r);m[k]=(m[k]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],"es"))};
+  const porDisp=ds.filter(d=>!ST.disp||d===ST.disp).map(d=>{const a=R.filter(r=>r.display===d);return{d,p:a.filter(r=>r.estado!=="atendido").length,x:a.filter(r=>r.estado!=="atendido"&&diasRet(r)<0).length,r:a.filter(r=>r.estado==="atendido").length}}).filter(z=>z.p+z.r).sort((a,b)=>b.x-a.x||b.p-a.p);
+  const pdvAtr=cont(atr,r=>r.pdv||"Sin PDV").slice(0,8),pdvP=cont(pend,r=>r.pdv||"Sin PDV").slice(0,8);
+  const prods={};R.forEach(r=>{const k=r.presentacion||r.producto;(prods[k]=prods[k]||{n:0,u:0,c:r.categoria});prods[k].n++;prods[k].u+=Number(r.cantidad)||0});
+  const top=Object.entries(prods).sort((a,b)=>b[1].n-a[1].n||b[1].u-a[1].u).slice(0,10);
+  const cat=cont(R,r=>r.categoria||"—");
+  const pctR=R.length?Math.round(ret.length/R.length*100):0;
+  $("st-in").innerHTML=`<div class="st-tiles">
+      <div class="st-t"><small>Pendientes</small><b>${pend.length}</b><span>${und(pend)} unidades</span></div>
+      <div class="st-t ${atr.length?"mal":""}"><small>Retiro atrasado</small><b>${atr.length}</b><span>${hoyR.length} se retiran hoy</span></div>
+      <div class="st-t"><small>Retirados</small><b>${ret.length}</b><span>${und(ret)} unidades</span></div>
+      <div class="st-t"><small>Avance</small><b>${pctR}%</b><span>retirado de ${R.length} registrados</span></div>
+    </div>
+    ${porDisp.length>1||!ST.disp?`<div class="st-sec" style="margin-top:14px"><h3>Por display</h3><p class="mini">Ordenado por atrasados.</p>
+      <table class="st-tab"><thead><tr><th>Display</th><th>Pendientes</th><th>Atrasados</th><th>Retirados</th></tr></thead><tbody>
+      ${porDisp.map(z=>`<tr><td>${esc(z.d)}</td><td>${z.p}</td><td style="${z.x?"color:var(--red);font-weight:700":""}">${z.x}</td><td>${z.r}</td></tr>`).join("")}</tbody></table></div>`:""}
+    <div class="st-sec" style="margin-top:14px"><h3>PDV con más retiros atrasados</h3>
+      ${pdvAtr.length?barras(pdvAtr,pdvAtr[0][1],true):`<p class="mini">Ningún PDV tiene retiros atrasados. 👍</p>`}</div>
+    <div class="st-sec" style="margin-top:14px"><h3>PDV con más productos pendientes</h3>${pdvP.length?barras(pdvP,pdvP[0][1]):`<p class="mini">Sin pendientes.</p>`}</div>
+    <div class="st-sec" style="margin-top:14px"><h3>Productos que más se repiten</h3><p class="mini">Veces registrados en fechas próximas · unidades.</p>
+      ${barras(top.map(([n,v])=>[n,v.n,v.u+" und · "+v.c]),top.length?top[0][1].n:0)}</div>
+    <div class="st-sec" style="margin-top:14px"><h3>Por categoría</h3>${barras(cat,cat.length?cat[0][1]:0)}</div>`}
+
+/* ---------- PIN: cambiar el mío y (admin) restablecer el de un display ---------- */
+$("m-pin").onclick=()=>{cerrarMenu();if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}
+  ["cp-act","cp-new","cp-new2"].forEach(i=>$(i).value="");$("cp-err").textContent="";$("rp-box").hidden=!esAdmin();abrir("p-pin");if(esAdmin())cargarAccesos()};
+$("pin-x").onclick=()=>cerrar("p-pin");
+$("cp-ok").onclick=async()=>{const err=$("cp-err");err.textContent="";const a=$("cp-act").value,n=$("cp-new").value,n2=$("cp-new2").value;
+  if(!/^\d{4}$/.test(a))return err.textContent="Escribe tu PIN actual (4 números).";
+  if(!/^\d{4}$/.test(n))return err.textContent="El PIN nuevo debe tener 4 números.";
+  if(n!==n2)return err.textContent="El PIN nuevo no coincide en las dos casillas.";
+  if(a===n)return err.textContent="El PIN nuevo es igual al actual.";
+  const b=$("cp-ok");b.disabled=true;b.textContent="Cambiando…";
+  try{const j=await post({accion:"etq_pin_cambiar",display:SES.display,token:SES.token,actual:a,nuevo:n});SES.token=j.token;ls.set("esc-ses",JSON.stringify(SES));
+    ["cp-act","cp-new","cp-new2"].forEach(i=>$(i).value="");toast("PIN cambiado. Úsalo la próxima vez que entres.")}
+  catch(e){if(e.sesion){cerrar("p-pin");return salir(e.message)}err.textContent=e.message}
+  finally{b.disabled=false;b.textContent="Cambiar PIN"}};
+let ACCS=[];
+function pintarAccesos(){$("rp-lista").innerHTML=ACCS.filter(a=>a.display!==SES.display).map(a=>`<div class="acc-row"><div class="tx"><b>${esc(a.display)}</b>
+    <small>${a.rol==="ADMIN"?"Administrador · ":""}${a.tienePin?"Tiene PIN":"Sin PIN: lo crea al entrar"}</small></div>
+    ${a.tienePin?`<button class="btn-s" type="button" data-rp="${esc(a.display)}">Restablecer</button>`:""}</div>`).join("")||`<p class="mini">No hay otros displays.</p>`}
+async function cargarAccesos(){$("rp-lista").innerHTML=`<div class="cargando">Cargando…</div>`;
+  try{const j=await post({accion:"etq_accesos",display:SES.display,token:SES.token});ACCS=j.accesos||[];pintarAccesos()}
+  catch(e){if(e.sesion){cerrar("p-pin");return salir(e.message)}$("rp-lista").innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+$("rp-lista").onclick=async e=>{const b=e.target.closest("[data-rp]");if(!b)return;
+  if(!b.dataset.ok){b.dataset.ok="1";b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.isConnected){b.dataset.ok="";b.textContent="Restablecer"}},3500);return}
+  b.disabled=true;b.textContent="…";
+  try{const j=await post({accion:"etq_pin_reset",display:SES.display,token:SES.token,para:b.dataset.rp});ACCS=j.accesos||[];pintarAccesos();toast(`PIN de ${b.dataset.rp} restablecido. Al entrar creará uno nuevo.`)}
+  catch(e2){if(e2.sesion){cerrar("p-pin");return salir(e2.message)}toast(e2.message);b.disabled=false;b.textContent="Restablecer"}};
 
 /* ---------- Planificador: retiros, ofertas que terminan y tareas ---------- */
 const PL={tareas:[],cargada:false,dias:30,disp:"",abiertos:new Set(),edit:null};
@@ -1441,9 +1693,35 @@ function pintarProd(){
   $("prod-exist").hidden=!pres.length;
   $("prod-exist").innerHTML=pres.length?`Ya tiene:<span>${pres.slice(0,12).map(esc).join(" · ")}${pres.length>12?` · y ${pres.length-12} más`:""}</span>`:"";
 }
-$("m-prod").onclick=()=>{cerrarMenu();if(!esAdmin()){toast("Solo el administrador");return}pintarProd();abrir("p-prod");setTimeout(()=>$("prod-nom").focus(),150)};
+$("m-prod").onclick=()=>{cerrarMenu();if(!esAdmin()){toast("Solo el administrador");return}pintarProd();pintarModoProd();abrir("p-prod");if(PMODO==="agregar")setTimeout(()=>$("prod-nom").focus(),150)};
 $("prod-x").onclick=()=>cerrar("p-prod");
-$("prod-cat").onclick=e=>{const b=e.target.closest("button");if(!b)return;PCAT=b.dataset.v;pintarProd()};
+// Corregir nombre (solo admin)
+let PMODO="agregar",RQUE="prod";
+function pintarModoProd(){$("prod-modo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===PMODO));
+  const add=PMODO==="agregar";$("prod-add").style.display=add?"flex":"none";$("prod-corr").hidden=add;$("prod-corr").style.display=add?"none":"flex";
+  $("prod-intro").textContent=add?"Solo los administradores ven esta opción. Lo que agregues aparece para todos los displays al actualizar.":"Corrige un nombre mal escrito. El cambio llega a todos los displays al actualizar.";
+  if(!add)pintarRen()}
+function pintarRen(sel){$("ren-que").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===RQUE));
+  const ps=[...(S.cat.productos[PCAT]||[])].sort((a,b)=>a.localeCompare(b,"es")),act=sel||$("ren-prod").value;
+  $("ren-prod").innerHTML=ps.map(p=>`<option value="${esc(p)}" ${p===act?"selected":""}>${esc(p)}</option>`).join("");
+  const pr=$("ren-prod").value,pres=[...presDe(PCAT,pr)].sort((a,b)=>a.localeCompare(b,"es"));
+  $("ren-pres-box").hidden=RQUE!=="pres";$("ren-pres").innerHTML=pres.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
+  $("ren-nuevo").value=RQUE==="pres"?$("ren-pres").value:pr;$("ren-err").textContent=""}
+$("prod-modo").onclick=e=>{const b=e.target.closest("button");if(!b)return;PMODO=b.dataset.v;pintarModoProd()};
+$("ren-que").onclick=e=>{const b=e.target.closest("button");if(!b)return;RQUE=b.dataset.v;pintarRen()};
+$("ren-prod").onchange=()=>pintarRen($("ren-prod").value);
+$("ren-pres").onchange=()=>{$("ren-nuevo").value=$("ren-pres").value};
+$("ren-ok").onclick=async()=>{const err=$("ren-err");err.textContent="";
+  const prod=$("ren-prod").value,pres=RQUE==="pres"?$("ren-pres").value:"",nuevo=MAY($("ren-nuevo").value);
+  if(!prod)return err.textContent="Elige el producto.";if(RQUE==="pres"&&!pres)return err.textContent="Elige la presentación.";
+  if(nuevo.length<2)return err.textContent="Escribe el nombre correcto.";if(nuevo===MAY(pres||prod))return err.textContent="El nombre es igual al actual.";
+  const b=$("ren-ok");b.disabled=true;b.textContent="Guardando…";
+  try{const j=await post({accion:"etq_renombrar",display:SES.display,token:SES.token,categoria:PCAT,producto:prod,presentacion:pres,nuevo});
+    const c=j.cuenta||{};toast(`Corregido · ${c.registros||0} ${c.registros===1?"registro":"registros"} y ${c.codigos||0} ${c.codigos===1?"código":"códigos"}`);
+    await refrescar(false);OF.cat=null;pintarRen(RQUE==="prod"?j.nuevo:prod)}
+  catch(e){if(e.sesion){cerrar("p-prod");return salir(e.message)}err.textContent=e.message}
+  finally{b.disabled=false;b.textContent="Guardar corrección"}};
+$("prod-cat").onclick=e=>{const b=e.target.closest("button");if(!b)return;PCAT=b.dataset.v;pintarProd();if(PMODO==="corregir")pintarRen("")};
 $("prod-nom").oninput=pintarProd;
 $("prod-pres").addEventListener("keydown",e=>{if(e.key==="Enter")$("prod-ok").click()});
 $("prod-ok").onclick=async()=>{
@@ -1508,7 +1786,7 @@ function pintarRep(){
   const malas=REP.desde&&REP.hasta&&REP.desde>REP.hasta;
   const f=malas?[]:repFilas(),c=repResumen(f),tf=textoFechas();
   $("rep-res").innerHTML=malas?`La fecha "Desde" es mayor que "Hasta"<span>Corrige el rango de fechas.</span>`
-    :f.length?`${f.length} ${f.length===1?"producto":"productos"} en el reporte<span>${[c.vencido&&c.vencido+" para retirar ya",c.critico&&c.critico+" en 1 a 3 días",c.pronto&&c.pronto+" esta semana",c.ok&&c.ok+" más adelante",c.atendido&&c.atendido+" atendidos"].filter(Boolean).join(" · ")}${tf?"<br>"+esc(tf):""}</span>`
+    :f.length?`${f.length} ${f.length===1?"producto":"productos"} en el reporte<span>${[c.vencido&&c.vencido+" para retirar ya",c.critico&&c.critico+" en 1 a 3 días",c.pronto&&c.pronto+" esta semana",c.ok&&c.ok+" más adelante",c.atendido&&c.atendido+" retirados"].filter(Boolean).join(" · ")}${tf?"<br>"+esc(tf):""}</span>`
     :`No hay productos con estos filtros<span>Cambia el display, el PDV, las fechas, el estado o la categoría.</span>`;
   $("rep-pdf").disabled=$("rep-comp").disabled=!f.length;
 }
@@ -1546,11 +1824,11 @@ async function hacerReporte(){
   // encabezado
   doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(24,32,46);doc.text("Reporte de fechas próximas",14,18);
   doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(91,101,120);
-  const filtro=[REP.disp===TODOS?"Todos los displays":`Display: ${REP.disp}`,REP.pdv===TODOS?etiquetaPdv():`PDV: ${REP.pdv}`,{pend:"Pendientes",aten:"Atendidos",todos:"Pendientes y atendidos"}[REP.est],REP.cat==="todas"?"CCN y CDN":REP.cat,textoFechas()].filter(Boolean).join("  ·  ");
+  const filtro=[REP.disp===TODOS?"Todos los displays":`Display: ${REP.disp}`,REP.pdv===TODOS?etiquetaPdv():`PDV: ${REP.pdv}`,{pend:"Pendientes",aten:"Retirados",todos:"Pendientes y retirados"}[REP.est],REP.cat==="todas"?"CCN y CDN":REP.cat,textoFechas()].filter(Boolean).join("  ·  ");
   const lineasF=doc.splitTextToSize(filtro,W-28-52);doc.text(lineasF,14,24.5);const off=(lineasF.length-1)*4.6;
   const ahora=new Date();doc.text(`Generado: ${fCompleta(iso(ahora))} ${String(ahora.getHours()).padStart(2,"0")}:${String(ahora.getMinutes()).padStart(2,"0")}`,W-14,18,{align:"right"});
   // resumen en colores
-  const c=repResumen(filas);const cajas=[["vencido","Retirar ya"],["critico","En 1 a 3 días"],["pronto","Esta semana"],["ok","Más adelante"],["atendido","Atendidos"]];
+  const c=repResumen(filas);const cajas=[["vencido","Retirar ya"],["critico","En 1 a 3 días"],["pronto","Esta semana"],["ok","Más adelante"],["atendido","Retirados"]];
   const bw=(W-28-4*3)/5;cajas.forEach(([k,t],i)=>{const x=14+i*(bw+3),[fg,bg]=COLOR[k];
     doc.setFillColor(...bg);doc.roundedRect(x,30+off,bw,17,2,2,"F");doc.setTextColor(...fg);
     doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text(String(c[k]),x+bw/2,39+off,{align:"center"});
@@ -1562,7 +1840,7 @@ async function hacerReporte(){
     if(REP.pdv===TODOS&&grupo!==grupoActual){grupoActual=grupo;cuerpo.push([{content:grupo,colSpan:9,styles:{fillColor:[227,233,250],textColor:[35,70,168],fontStyle:"bold",fontSize:9.5}}])}
     const at=r.estado==="atendido",n=diasRet(r),k=at?"atendido":nivel(n);
     cuerpo.push([{content:"",foto:fotos[i],styles:{minCellHeight:13}},r.presentacion||r.producto,codigoDe(r),r.categoria,String(r.cantidad),r.lote||"",fCompleta(r.fecha),fCompleta(fechaRetiro(r)),
-      {content:at?"Atendido":txtRet(n),styles:{textColor:COLOR[k][0],fontStyle:"bold"}}])});
+      {content:at?"Retirado":txtRet(n),styles:{textColor:COLOR[k][0],fontStyle:"bold"}}])});
   doc.autoTable({startY:52+off,margin:{left:14,right:14,bottom:16},
     head:[["Foto","Producto","Código","Cat.","Cant.","Lote","Vence","Retirar el","Estado"]],body:cuerpo,
     styles:{font:"helvetica",fontSize:8,cellPadding:1.6,valign:"middle",textColor:[24,32,46],lineColor:[225,229,238],lineWidth:.2},
@@ -1582,6 +1860,8 @@ $("rep-comp").onclick=()=>conBoton($("rep-comp"),async()=>{const doc=await hacer
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Reporte de fechas próximas"})}catch(e){}}
   else{doc.save(nombreRep());toast("Este teléfono no permite compartir; se descargó el PDF")}});
 
+if(SES&&usarCopia())renderLista();
+pintarCola();
 if(SES)refrescar(false).then(()=>{if(SES&&!S.ctx.pdv)abrirPdv()});
 else{renderLista();abrirEntrar()}
 </script>
