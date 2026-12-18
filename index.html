@@ -171,8 +171,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 :root[data-theme="dark"]{--oro:#f2b84b}
 .of-cab{display:flex;align-items:center;gap:8px}
 .of-num{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:99px;white-space:nowrap}
-.of-cad{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
-.of-cad button{border:0;background:transparent;padding:11px 4px 9px;font-weight:700;font-size:.86rem;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;line-height:1.15}
+.of-cad{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
+.of-cad button{border:0;background:transparent;padding:11px 2px 9px;font-weight:700;font-size:.8rem;min-width:0;overflow-wrap:anywhere;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;line-height:1.15}
 .of-cad button small{display:block;font-weight:500;font-size:.68rem;margin-top:2px}
 .of-cad button[aria-pressed="true"]{color:var(--oro);border-bottom-color:var(--oro)}
 .of-cadsel{display:flex;flex-wrap:wrap;gap:8px}
@@ -287,7 +287,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 25</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 26</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -434,7 +434,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 25</div>
+    <div class="m-ver">Escáner en vivo · Versión 26</div>
   </nav>
 </div>
 
@@ -1327,14 +1327,14 @@ async function cargarOfertas(mostrar){if(!SES)return;
     if(mostrar)pintarOfertas()}
   catch(e){if(e.sesion){cerrar("p-of");return salir(e.message)}if(mostrar){$("of-lista").innerHTML=`<div class="vacio"><b>No se pudieron cargar</b>${esc(e.message)}</div>`;$("of-num").textContent="—"}}}
 // Cadenas: las ofertas se dividen en pestañas. Una oferta sin cadena aplica a todas.
-const CADENAS=[{v:"MANTICA",t:"Mantica",s:"Colonia · Ahorramas"},{v:"AM-PM",t:"AM-PM",s:""},{v:"SUPER 7",t:"Super 7",s:""},{v:"TIENDAS PRONTO",t:"T. Pronto",s:"Tiendas Pronto"}];
+const CADENAS=[{v:"COLONIA",t:"Colonia",s:""},{v:"AHORRAMAS",t:"Ahorramas",s:""},{v:"AM-PM",t:"AM-PM",s:""},{v:"SUPER 7",t:"Super 7",s:""},{v:"TIENDAS PRONTO",t:"T. Pronto",s:"Tiendas Pronto"}];
 function cadenaDePdv(p){p=String(p||"").toUpperCase();
-  if(/COLONIA|AHORRAMAS|MANTICA/.test(p))return"MANTICA";if(/AM.?PM/.test(p))return"AM-PM";if(/SUPER ?7/.test(p))return"SUPER 7";if(/PRONTO/.test(p))return"TIENDAS PRONTO";return""}
+  if(/COLONIA/.test(p))return"COLONIA";if(/AHORRA ?MAS/.test(p))return"AHORRAMAS";if(/AM.?PM/.test(p))return"AM-PM";if(/SUPER ?7/.test(p))return"SUPER 7";if(/PRONTO/.test(p))return"TIENDAS PRONTO";return""}
 const enCadena=(o,c)=>!o.cadenas||!o.cadenas.length||o.cadenas.includes(c);
 function pintarOfertas(){
-  if(!OF.cadena)OF.cadena=cadenaDePdv(S.ctx.pdv)||"MANTICA";
+  if(!OF.cadena||!CADENAS.some(c=>c.v===OF.cadena))OF.cadena=cadenaDePdv(S.ctx.pdv)||"AM-PM";
   $("of-cad").innerHTML=CADENAS.map(c=>{const k=OF.lista.filter(o=>!o.vencida&&enCadena(o,c.v)).length;
-    return `<button type="button" role="tab" data-c="${c.v}" aria-pressed="${OF.cadena===c.v}">${esc(c.t)} (${k})${c.s?`<small>${esc(c.s)}</small>`:""}</button>`}).join("");
+    return `<button type="button" role="tab" data-c="${c.v}" aria-pressed="${OF.cadena===c.v}">${esc(c.t)}<small>${k} ${k===1?"oferta":"ofertas"}</small></button>`}).join("");
   const L=OF.lista.filter(o=>enCadena(o,OF.cadena)).slice().sort((a,b)=>(a.vencida-b.vencida)||String(a.grupo).localeCompare(String(b.grupo),"es")||String(a.hasta).localeCompare(String(b.hasta))||String(a.producto).localeCompare(String(b.producto),"es"));
   const grupos=[...new Set(L.map(o=>o.grupo||"Otros"))];if(OF.grupo&&!grupos.includes(OF.grupo))OF.grupo="";
   const vig=L.filter(o=>!o.vencida).length;$("of-num").textContent=`${vig} ${vig===1?"oferta":"ofertas"}`;$("of-nueva").hidden=!esAdmin();
@@ -1396,8 +1396,8 @@ function abrirEditorOferta(o){
   $("ofe-hasta").value=o?o.hasta:(ultHasta||iso(new Date(hoy().getTime()+7*864e5)));
   OF.unit=0;OF.antesAuto=-1;const n0=o?Number(o.cantidad)||1:1;$("ofe-cant").value=n0>1?n0:2;$("ofe-promo").value=o&&o.promo||"";ponerTipo(n0>1?"n":"1");
   $("ofe-promos").innerHTML=[...new Set(OF.lista.map(x=>x.promo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
-  const cs=o?(o.cadenas&&o.cadenas.length?o.cadenas:CADENAS.map(c=>c.v)):[OF.cadena||"MANTICA"];
-  $("ofe-cads").innerHTML=CADENAS.map(c=>`<label><input type="checkbox" value="${c.v}" ${cs.includes(c.v)?"checked":""}> ${esc(c.s&&c.v==="MANTICA"?"Mantica (Colonia/Ahorramas)":c.s||c.t)}</label>`).join("");
+  const cs=o?(o.cadenas&&o.cadenas.length?o.cadenas:CADENAS.map(c=>c.v)):[OF.cadena||"AM-PM"];
+  $("ofe-cads").innerHTML=CADENAS.map(c=>`<label><input type="checkbox" value="${c.v}" ${cs.includes(c.v)?"checked":""}> ${esc(c.s||c.t)}</label>`).join("");
   OFCAT=o&&o.categoria?o.categoria:"CCN";$("ofe-cat").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===OFCAT));
   $("ofe-grupos").innerHTML=[...new Set(OF.lista.map(x=>x.grupo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
   $("ofe-del").hidden=!o;$("ofe-del").dataset.ok="";$("ofe-del").textContent="Eliminar oferta";
