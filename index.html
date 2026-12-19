@@ -171,12 +171,35 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 :root[data-theme="dark"]{--oro:#f2b84b}
 .of-cab{display:flex;align-items:center;gap:8px}
 .of-num{background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.of-merch{margin-top:12px}
+.of-merch>span{display:block;font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.of-mf{display:flex;gap:8px;overflow-x:auto}
+.of-mf button{flex:none;width:92px;height:92px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);padding:0;overflow:hidden;cursor:zoom-in}
+.of-mf img{width:100%;height:100%;object-fit:cover;display:block}
+.of-mf .cargafoto{width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:.72rem}
+.ofe-fotos{display:flex;gap:8px;flex-wrap:wrap}
+.ofe-fotos .ff{position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.ofe-fotos .ff img{width:100%;height:100%;object-fit:cover}
+.ofe-fotos .ff button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgb(0 0 0 / .65);color:#fff;font-size:1rem;cursor:pointer}
+.ofe-fotos .ff .nueva{position:absolute;left:4px;bottom:4px;background:var(--accent);color:var(--accent-fg);font-size:.66rem;font-weight:700;border-radius:99px;padding:1px 6px}
+.ofe-fotos .add{width:86px;height:86px;border-radius:12px;border:2px dashed var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ofe-fotos .add b{font-size:1.6rem;line-height:1}
+.visor{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .92);display:flex;flex-direction:column}
+.visor[hidden]{display:none}
+.visor-h{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#fff}
+.visor-h b{flex:1;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visor-h button{background:rgb(255 255 255 / .15);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.visor-c{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;touch-action:pan-y pinch-zoom}
+.visor-c img{max-width:100%;max-height:100%;object-fit:contain}
+.visor-n{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border:0;background:rgb(255 255 255 / .12);color:#fff;font-size:2rem;cursor:pointer}
+.visor-n.a{left:0;border-radius:0 12px 12px 0}.visor-n.s{right:0;border-radius:12px 0 0 12px}
+.visor-p{color:#fff;text-align:center;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));font-size:.85rem;opacity:.8}
 .of-cad{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
 .of-cad button{border:0;background:transparent;padding:11px 2px 9px;font-weight:700;font-size:.8rem;min-width:0;overflow-wrap:anywhere;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;line-height:1.15}
 .of-cad button small{display:block;font-weight:500;font-size:.68rem;margin-top:2px}
 .of-cad button[aria-pressed="true"]{color:var(--oro);border-bottom-color:var(--oro)}
 .of-cadsel{display:flex;flex-wrap:wrap;gap:8px}
-.of-cadsel label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:600;color:var(--fg);cursor:pointer;background:var(--surface)}
+.of-cadsel label{display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:600;color:var(--fg);cursor:pointer;background:var(--surface)}
 .of-cadsel label:has(input:checked){border-color:var(--oro);background:var(--amber-soft);color:var(--oro)}
 .of-chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;background:var(--bg)}
 .of-chips::-webkit-scrollbar{display:none}
@@ -313,7 +336,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <select id="af-pdv" aria-label="Filtrar por PDV"></select>
   </div>
   <div id="lista" class="lista"><div class="cargando">Cargando…</div></div>
-  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 27</p>
+  <p class="muted" style="text-align:center;font-size:.8rem;margin:20px 0 0">Escáner en vivo · Versión 28</p>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Escanear código de barras">
@@ -460,7 +483,7 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span>Cambiar display y PDV</span>
     </button>
-    <div class="m-ver">Escáner en vivo · Versión 27</div>
+    <div class="m-ver">Escáner en vivo · Versión 28</div>
   </nav>
 </div>
 
@@ -560,6 +583,9 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
     <div class="of-prev" id="ofe-prev" hidden></div>
     <label class="f"><span>Hasta <span class="req">*</span></span><input id="ofe-hasta" type="date"></label>
     <label class="f">Nota (opcional)<input id="ofe-nota" maxlength="120" placeholder="Ej. Solo en presentación de lata"></label>
+    <div class="f">Fotos del merchandising (hasta 3)<div class="ofe-fotos" id="ofe-fotos"></div>
+      <span class="mini" style="font-weight:400">Ej. cómo debe quedar el exhibidor, el cartel o la cabecera.</span></div>
+    <input type="file" id="ofe-file" accept="image/*" hidden>
     <div id="ofe-err" class="err"></div>
     <button class="btn pri big" id="ofe-ok" type="button">Guardar oferta</button>
     <button class="btn big" id="ofe-del" type="button" hidden style="color:var(--red)">Eliminar oferta</button>
@@ -660,6 +686,11 @@ input.auto{background:var(--green-soft)!important;color:var(--green);font-weight
   </div></div>
 </section>
 
+<div class="visor" id="visor" hidden role="dialog" aria-label="Foto del merchandising">
+  <div class="visor-h"><b id="visor-t"></b><button type="button" id="visor-x">Cerrar</button></div>
+  <div class="visor-c" id="visor-c"><img id="visor-img" alt=""><button class="visor-n a" id="visor-a" type="button" aria-label="Anterior">‹</button><button class="visor-n s" id="visor-s" type="button" aria-label="Siguiente">›</button></div>
+  <div class="visor-p" id="visor-p"></div>
+</div>
 <div id="toast" class="toast" hidden></div>
 
 <script>
@@ -1362,6 +1393,38 @@ const CADENAS=[{v:"COLONIA",t:"Colonia",s:""},{v:"AHORRAMAS",t:"Ahorramas",s:""}
 function cadenaDePdv(p){p=String(p||"").toUpperCase();
   if(/COLONIA/.test(p))return"COLONIA";if(/AHORRA ?MAS/.test(p))return"AHORRAMAS";if(/AM.?PM/.test(p))return"AM-PM";if(/SUPER ?7/.test(p))return"SUPER 7";if(/PRONTO/.test(p))return"TIENDAS PRONTO";return""}
 const enCadena=(o,c)=>!o.cadenas||!o.cadenas.length||o.cadenas.includes(c);
+/* ---------- fotos del merchandising ---------- */
+const OFOTO={},OFPEND={};
+function fotoOf(fid){if(OFOTO[fid])return Promise.resolve(OFOTO[fid]);
+  return OFPEND[fid]||(OFPEND[fid]=post({accion:"etq_of_foto",display:SES.display,token:SES.token,id:fid}).then(j=>{OFOTO[fid]=j.data;return j.data}).finally(()=>delete OFPEND[fid]))}
+function cargarFotosVisibles(raiz){(raiz||document).querySelectorAll("[data-fot]").forEach(b=>{const f=b.dataset.fot;if(OFOTO[f]||b.dataset.cargando)return;b.dataset.cargando="1";
+  fotoOf(f).then(d=>{document.querySelectorAll(`[data-fot="${f}"]`).forEach(x=>x.innerHTML=`<img src="${d}" alt="">`)}).catch(()=>{b.innerHTML='<span class="cargafoto">Sin foto</span>'})})}
+let VIS={o:null,i:0};
+async function abrirVisor(o,i){if(!o||!o.fotos||!o.fotos.length)return;VIS={o,i};$("visor").hidden=false;pintarVisor()}
+async function pintarVisor(){const {o,i}=VIS,n=o.fotos.length,f=o.fotos[i];$("visor-t").textContent=o.producto;$("visor-p").textContent=n>1?`Foto ${i+1} de ${n}`:"Merchandising";
+  $("visor-a").hidden=$("visor-s").hidden=n<2;$("visor-img").src=OFOTO[f]||"";if(!OFOTO[f]){try{const d=await fotoOf(f);if(VIS.o===o&&VIS.i===i)$("visor-img").src=d}catch(e){toast(e.message)}}}
+$("visor-x").onclick=()=>{$("visor").hidden=true};
+$("visor-a").onclick=()=>{VIS.i=(VIS.i-1+VIS.o.fotos.length)%VIS.o.fotos.length;pintarVisor()};
+$("visor-s").onclick=()=>{VIS.i=(VIS.i+1)%VIS.o.fotos.length;pintarVisor()};
+(()=>{let x0=null;$("visor-c").addEventListener("touchstart",e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  $("visor-c").addEventListener("touchend",e=>{if(x0===null||!VIS.o||VIS.o.fotos.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)(dx<0?$("visor-s"):$("visor-a")).click();x0=null})})();
+// reduce la foto para que quepa en la hoja (máx. 1280 px, JPEG)
+function reducirFotoMerch(file){return new Promise((ok,mal)=>{const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(u);let L=1280,q=.74,out="";
+    for(let k=0;k<6;k++){const s=Math.min(1,L/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+      c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL("image/jpeg",q);if(out.length<=420000)break;L=Math.round(L*.82);q=Math.max(.55,q-.05)}
+    ok(out)};img.onerror=()=>{URL.revokeObjectURL(u);mal(new Error("No se pudo leer la foto"))};img.src=u})}
+function pintarFotosEd(){const ya=(OF.edit&&OF.edit.fotos||[]).filter(f=>!OF.fquitar.includes(f)),tot=ya.length+OF.fnuevas.length;
+  $("ofe-fotos").innerHTML=ya.map(f=>`<div class="ff"><span data-fot="${esc(f)}" style="display:block;width:100%;height:100%">${OFOTO[f]?`<img src="${OFOTO[f]}" alt="">`:'<span class="cargafoto">…</span>'}</span><button type="button" data-quitar="${esc(f)}" aria-label="Quitar foto">✕</button></div>`).join("")
+    +OF.fnuevas.map((d,i)=>`<div class="ff"><img src="${d}" alt=""><span class="nueva">Nueva</span><button type="button" data-quitarn="${i}" aria-label="Quitar foto">✕</button></div>`).join("")
+    +(tot<3?`<button type="button" class="add" id="ofe-fadd"><b>+</b>Agregar foto</button>`:"");
+  cargarFotosVisibles($("ofe-fotos"))}
+$("ofe-fotos").onclick=e=>{const q=e.target.closest("[data-quitar]");if(q){OF.fquitar.push(q.dataset.quitar);return pintarFotosEd()}
+  const n=e.target.closest("[data-quitarn]");if(n){OF.fnuevas.splice(Number(n.dataset.quitarn),1);return pintarFotosEd()}
+  if(e.target.closest("#ofe-fadd"))$("ofe-file").click()};
+$("ofe-file").onchange=async()=>{const f=$("ofe-file").files[0];$("ofe-file").value="";if(!f)return;
+  try{OF.fnuevas.push(await reducirFotoMerch(f));pintarFotosEd()}catch(e){toast(e.message)}};
 function pintarOfertas(){
   if(!OF.cadena||!CADENAS.some(c=>c.v===OF.cadena))OF.cadena=cadenaDePdv(S.ctx.pdv)||"AM-PM";
   $("of-cad").innerHTML=CADENAS.map(c=>{const k=OF.lista.filter(o=>!o.vencida&&enCadena(o,c.v)).length;
@@ -1382,16 +1445,18 @@ function pintarOfertas(){
       <div class="of-pie">Ahorro C$${dinero(o.antes-o.ahora)} · Hasta ${fCompleta(o.hasta)} · Precios con IVA</div>
       ${comb?`<div class="of-comb">Se combina con ${comb} ${comb===1?"artículo más":"artículos más"} de la misma promoción</div>`:""}
       ${o.nota?`<div class="of-nota">${esc(o.nota)}</div>`:""}
+      ${o.fotos&&o.fotos.length?`<div class="of-merch"><span>Merchandising</span><div class="of-mf">${o.fotos.map((f,i)=>`<button type="button" data-fot="${esc(f)}" data-of="${esc(o.id)}" data-i="${i}" aria-label="Ver foto ${i+1}">${OFOTO[f]?`<img src="${OFOTO[f]}" alt="">`:'<span class="cargafoto">Cargando…</span>'}</button>`).join("")}</div></div>`:""}
       <span class="of-fin n-${fk}" style="--c:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"});--cs:var(--${fk==="vencido"?"red":fk==="critico"?"amber":"green"}-soft)">${ft}</span></div>`}).join("")
     :`<div class="vacio"><b>No hay ofertas vigentes</b>${esAdmin()?"Toca “+ Nueva” para agregar la primera.":"Cuando haya promociones aparecerán aquí."}</div>`;
-}
+  cargarFotosVisibles($("of-lista"))}
 $("m-of").onclick=()=>{cerrarMenu();if(!SES){abrirEntrar();toast("Primero entra con tu PIN");return}
   if(OF.cargada)pintarOfertas();else{$("of-lista").innerHTML=`<div class="cargando">Cargando ofertas…</div>`;$("of-chips").innerHTML=""}
   abrir("p-of");cargarOfertas(true)};
 $("of-x").onclick=()=>cerrar("p-of");
 $("of-cad").onclick=e=>{const b=e.target.closest("button");if(!b)return;OF.cadena=b.dataset.c;OF.grupo="";pintarOfertas();$("of-lista").scrollTop=0};
 $("of-chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;OF.grupo=c.dataset.g;pintarOfertas()};
-$("of-lista").onclick=e=>{if(!esAdmin())return;const c=e.target.closest(".of-card");if(!c)return;abrirEditorOferta(OF.lista.find(o=>o.id===c.dataset.id))};
+$("of-lista").onclick=e=>{const fb=e.target.closest("[data-fot]");if(fb){e.stopPropagation();return abrirVisor(OF.lista.find(o=>o.id===fb.dataset.of),Number(fb.dataset.i))}
+  if(!esAdmin())return;const c=e.target.closest(".of-card");if(!c)return;abrirEditorOferta(OF.lista.find(o=>o.id===c.dataset.id))};
 $("of-nueva").onclick=()=>abrirEditorOferta(null);
 // ---- editor (solo admin)
 let OFCAT="CCN",ultHasta="";
@@ -1421,7 +1486,7 @@ function antesAuto(){const u=Number(OF.unit)||0;if(!u)return;const a=Number($("o
 $("ofe-tipo").onclick=e=>{const b=e.target.closest("button");if(!b)return;ponerTipo(b.dataset.v);antesAuto();previewOf()};
 $("ofe-cant").oninput=()=>{etiquetasPrecioOf();antesAuto();previewOf()};
 function abrirEditorOferta(o){
-  if(!esAdmin())return;OF.edit=o||null;$("p-ofed-t").textContent=o?"Editar oferta":"Nueva oferta";$("ofe-err").textContent="";
+  if(!esAdmin())return;OF.edit=o||null;OF.fnuevas=[];OF.fquitar=[];setTimeout(pintarFotosEd,0);$("p-ofed-t").textContent=o?"Editar oferta":"Nueva oferta";$("ofe-err").textContent="";
   $("ofe-cod").value=o?o.codigo:"";$("ofe-nom").value=o?o.producto:"";$("ofe-gru").value=o?o.grupo:(OF.grupo||"");
   $("ofe-antes").value=o?o.antes:"";$("ofe-ahora").value=o?o.ahora:"";$("ofe-nota").value=o?o.nota:"";
   $("ofe-hasta").value=o?o.hasta:(ultHasta||iso(new Date(hoy().getTime()+7*864e5)));
@@ -1463,7 +1528,12 @@ $("ofe-ok").onclick=async()=>{const err=$("ofe-err");err.textContent="";
   if(OF.tipo==="n"&&!(Number($("ofe-cant").value)>=2))return err.textContent="En oferta por cantidad, “Llevando” debe ser 2 o más.";
   const b=$("ofe-ok");b.disabled=true;b.textContent="Guardando…";
   try{const j=await post({accion:"etq_oferta_guardar",display:SES.display,token:SES.token,oferta:o});OF.lista=j.ofertas||[];OF.hoy=j.hoy||OF.hoy;ultHasta=o.hasta;
-    cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast(OF.edit?"Oferta actualizada":"Oferta agregada")}
+    // fotos: primero se quitan las marcadas y luego se suben las nuevas, una por una
+    const oid=j.id||o.id,cred={display:SES.display,token:SES.token};let fallo="";
+    for(const f of OF.fquitar){try{const r=await post({accion:"etq_of_foto_borrar",...cred,id:f});OF.lista=r.ofertas||OF.lista}catch(e2){if(e2.sesion)throw e2;fallo=e2.message}}
+    for(let k=0;k<OF.fnuevas.length;k++){b.textContent=`Subiendo foto ${k+1} de ${OF.fnuevas.length}…`;
+      try{const r=await post({accion:"etq_of_foto_subir",...cred,oferta:oid,data:OF.fnuevas[k]});OF.lista=r.ofertas||OF.lista;if(r.fid)OFOTO[r.fid]=OF.fnuevas[k]}catch(e2){if(e2.sesion)throw e2;fallo=e2.message}}
+    cerrar("p-ofed");pintarOfertas();cargarOfertas(false);toast(fallo?"Oferta guardada, pero una foto no se pudo subir: "+fallo:(OF.edit?"Oferta actualizada":"Oferta agregada"))}
   catch(e){if(e.sesion){cerrar("p-ofed");cerrar("p-of");return salir(e.message)}err.textContent=e.message}
   finally{b.disabled=false;b.textContent="Guardar oferta"}};
 $("ofe-del").onclick=async()=>{const b=$("ofe-del");if(!OF.edit)return;
